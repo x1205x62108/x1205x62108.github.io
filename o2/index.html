@@ -374,7 +374,7 @@ a.o2-sys-card:hover{border-color:var(--o2-sea)}
 .doc-top-in{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
 .doc-top a{color:var(--d-sea);text-decoration:none;font-weight:700;font-size:.92rem;padding:8px 4px}
 .doc-top .doc-crumb{font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.1em;color:var(--d-muted)}
-.doc-top .doc-switch{margin-left:auto;display:flex;gap:6px}
+.doc-top .doc-switch{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .doc-top .doc-switch a{border:1px solid var(--d-line);border-radius:999px;padding:8px 16px;background:#fff;color:var(--d-muted)}
 .doc-top .doc-switch a[aria-current="page"]{background:var(--d-deep);border-color:var(--d-deep);color:#fff}
 .doc-wrap{max-width:920px;margin:0 auto;padding:28px 16px 72px}
@@ -468,7 +468,7 @@ color:var(--d-ink);padding:9px 12px;font:inherit;font-size:.94rem;font-weight:70
 .doc{background:#fff}.doc-paper{border:0;box-shadow:none;padding:0}
 }
 
-/* ---------- O2 房務儀表板 (/o2/admin) ---------- */
+/* ---------- O2 房務儀表板（非公開後臺路徑） ---------- */
 .admin{--a-bg:#eef4f5;--a-panel:#fff;--a-ink:#122b34;--a-muted:#5b7580;--a-line:#d6e3e7;--a-sea:#0e7490;--a-deep:#0a3d52;--a-green:#0b7a5c;--a-amber:#b06f00;--a-red:#b42318;--a-purple:#6d4fc2;background:var(--a-bg);color:var(--a-ink);min-height:100vh}
 .adm-top{position:sticky;top:0;z-index:60;background:rgba(238,244,245,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--a-line)}
 .adm-top-in{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
@@ -586,7 +586,8 @@ color:var(--d-ink);padding:9px 12px;font:inherit;font-size:.94rem;font-weight:70
 .admin{font-size:19px;line-height:1.6}
 .adm-brand{font-size:1.35rem}
 .adm-brand small{font-size:.66rem}
-.adm-top nav a{min-height:52px;padding:10px 20px;font-size:1.02rem}
+.adm-top nav a{min-height:52px;padding:10px 20px;font-size:1.02rem;justify-content:center}
+@media(max-width:700px){.adm-top nav{margin-left:0;width:100%}.adm-top nav a{flex:1 1 auto;padding:10px 6px;white-space:nowrap}}
 .adm-wrap{max-width:1260px;padding-top:24px}
 .adm-head h1{font-size:clamp(2rem,4.6vw,2.7rem)}
 .adm-head p{font-size:1.12rem}
@@ -680,6 +681,59 @@ color:var(--d-ink);padding:9px 12px;font:inherit;font-size:.94rem;font-weight:70
 .adm-export-bar{display:grid;gap:16px;margin-bottom:20px}
 @media(min-width:820px){.adm-export-bar{grid-template-columns:1fr 1fr 1fr auto;align-items:end}}
 .adm-export-bar .adm-btn{min-height:72px;font-size:1.2rem}
+/* 包棟方案：紫色與單間訂房區分 */
+.adm-subhead{font-size:1.4rem;margin:26px 0 14px}
+.adm-subhead:first-of-type{margin-top:0}
+.adm-whole-grid{display:grid;gap:16px;margin-bottom:8px}
+@media(min-width:760px){.adm-whole-grid{grid-template-columns:1fr 1fr}}
+.adm-whole-card{border:3px solid #6d4fc2;background:#f0eafd;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.adm-whole-card .code{font-family:"IBM Plex Mono",monospace;font-size:1rem;font-weight:700;letter-spacing:.1em;color:#6d4fc2}
+.adm-whole-card h3{margin:0;font-size:1.55rem;line-height:1.35}
+.adm-whole-card p{margin:0;color:#3f2d73;font-size:1.05rem}
+.adm-whole-card .adm-btn{background:#6d4fc2;border-color:#6d4fc2;margin-top:auto;width:100%}
+.adm-type-grid{display:grid;gap:12px}
+@media(min-width:640px){.adm-type-grid{grid-template-columns:repeat(3,1fr)}}
+.adm-type-btn{min-height:96px;border:3px solid #b9d2da;background:#fff;border-radius:16px;padding:16px;text-align:left;color:var(--a-ink);min-width:0}
+.adm-type-btn b{display:block;font-size:1.38rem;line-height:1.3}
+.adm-type-btn span{display:block;color:var(--a-muted);font-size:1rem;margin-top:4px;overflow-wrap:anywhere}
+.adm-type-btn[aria-pressed="true"]{background:var(--a-deep);border-color:var(--a-deep);color:#fff}
+.adm-type-btn[aria-pressed="true"] span{color:#b9d6de}
+.adm-type-btn[data-booking-type^="whole"][aria-pressed="true"]{background:#6d4fc2;border-color:#6d4fc2}
+.adm-type-btn[data-booking-type^="whole"][aria-pressed="true"] span{color:#e6defc}
+.adm-whole-info{border:3px solid #6d4fc2;background:#f0eafd;border-radius:14px;padding:16px 18px;font-size:1.08rem;color:#2f2160}
+.adm-tl-cell.booked.whole{background:#6d4fc2;border-color:#6d4fc2;color:#fff}
+/* 換客日：同一天上午退房、晚上新客入住，格子上下分兩半 */
+.adm-tl-cell.turnover{padding:0;display:grid;grid-template-rows:1fr 1fr;overflow:hidden;background:#fff;border-color:#b06f00;min-height:104px}
+.adm-tl-cell.turnover.today{border-color:#b42318;box-shadow:0 0 0 2px #b42318}
+.tl-half{border:0;width:100%;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.25;padding:4px 1px;font-weight:800;cursor:pointer;overflow-wrap:anywhere}
+.tl-half b{font-size:1.08em;line-height:1.2}
+.tl-half span{font-size:.92em}
+.tl-half:hover{filter:brightness(1.12)}
+.tl-out{background:#f59e0b;color:#3d2a00;border-bottom:3px solid #fff}
+.tl-in{background:#0a3d52;color:#fff}
+.tl-in.whole{background:#6d4fc2}
+@media(max-width:640px){.adm-whole-card{padding:18px}.adm-type-btn{min-height:80px;padding:14px}.adm-type-btn b{font-size:1.28rem}.adm-tl-cell.turnover{min-height:88px}.tl-half{font-size:.78rem;padding:3px 1px}}
+
+/* 房況總覽：統計下方七個並排房號框，顏色就是狀態 */
+.adm-room-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin:0 0 20px}
+.adm-strip-box{min-width:0;min-height:116px;border-radius:16px;border:3px solid rgba(10,40,50,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:12px 4px;text-align:center;color:#fff}
+.adm-strip-box .rm{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:700;letter-spacing:.2em;opacity:.85}
+.adm-strip-box .no{font-size:clamp(1.4rem,3.4vw,2.35rem);font-weight:900;line-height:1.12}
+.adm-strip-box .st{font-size:clamp(.85rem,1.6vw,1.08rem);font-weight:800;line-height:1.3;white-space:nowrap}
+.strip-available{background:#0b7a5c}
+.strip-occupied{background:#0a3d52}
+.strip-checkout{background:#b42318}
+.strip-cleaning{background:#f7b500;color:#3d2a00}
+.strip-inspect,.strip-whole{background:#6d4fc2}
+.strip-reserved{background:#0284c7}
+.strip-maintenance{background:#546e7a}
+@media(max-width:640px){
+.adm-room-strip{gap:5px;margin-bottom:14px}
+.adm-strip-box{min-height:80px;border-radius:11px;border-width:2px;padding:8px 1px}
+.adm-strip-box .rm{display:none}
+.adm-strip-box .no{font-size:clamp(.95rem,4.6vw,1.3rem)}
+.adm-strip-box .st{font-size:.74rem}
+}
 
 /* 列印預覽 */
 .print-overlay{--a-sea:#0e7490;--a-deep:#0a3d52;--a-line:#d6e3e7;position:fixed;inset:0;z-index:100;background:rgba(8,28,36,.78);overflow:auto;padding:18px 12px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
@@ -1330,8 +1384,8 @@ section{padding:48px 0}
 <h2>O2 房務系統</h2>
 <p class="o2-intro">為會館量身規劃的房務管理系統：先以企劃書與需求表把範圍定清楚，確認後再開發房務後臺。</p>
 <div class="o2-sys">
-<a class="o2-sys-card" href="/o2/admin/">
-<span class="code">/o2/admin</span>
+<a class="o2-sys-card" href="/o2/housekeeping-x7k9m4q2/">
+<span class="code">INTERNAL CONSOLE</span>
 <h3>房務管理（試作版）</h3>
 <p>五大功能：房況總覽、訂房時程表、新增訂房、活動資料管理、顧客訂單匯出。大字體、大按鈕，操作人員一看就懂。</p>
 <span class="go">開啟房務管理 →</span>
@@ -1373,12 +1427,15 @@ section{padding:48px 0}
 </footer>
 </div>
 
-<!-- O2 房務管理: /o2/admin（五個功能：房況總覽／訂房時程表／新增訂房／活動資料管理／顧客訂單匯出） -->
+<!-- O2 房務管理（非公開後臺路徑）（五個功能：房況總覽／訂房時程表／新增訂房／活動資料管理／顧客訂單匯出） -->
 <div class="admin" id="admin-page" hidden>
 <header class="adm-top">
 <div class="adm-wrap adm-top-in" style="padding-top:6px;padding-bottom:6px">
-<a class="adm-brand" href="/o2/admin/">O<sup>2</sup> 精品會館 · 房務管理<small>HOUSEKEEPING</small></a>
+<a class="adm-brand" href="/o2/housekeeping-x7k9m4q2/">O<sup>2</sup> 精品會館 · 房務管理<small>HOUSEKEEPING</small></a>
 <nav aria-label="房務系統導覽">
+<a href="/o2/housekeeping-x7k9m4q2/" aria-current="page">儀表板</a>
+<a href="/o2/proposal/">企劃書</a>
+<a href="/o2/requirements/">需求表</a>
 <a href="/o2/">回 O2 會館</a>
 </nav>
 </div>
@@ -1397,7 +1454,7 @@ section{padding:48px 0}
 <div class="adm-tabs" role="tablist" aria-label="房務管理功能">
 <button class="adm-tab" type="button" role="tab" data-adm-view="dashboard" aria-selected="true"><span class="no">1</span><span><b>房況總覽</b><span>今天每間房狀況</span></span></button>
 <button class="adm-tab" type="button" role="tab" data-adm-view="schedule" aria-selected="false"><span class="no">2</span><span><b>訂房時程表</b><span>輸入日期查房況</span></span></button>
-<button class="adm-tab" type="button" role="tab" data-adm-view="booking" aria-selected="false"><span class="no">3</span><span><b>新增訂房</b><span>建訂單算金額</span></span></button>
+<button class="adm-tab" type="button" role="tab" data-adm-view="booking" aria-selected="false"><span class="no">3</span><span><b>新增訂房</b><span>單間／包棟建訂單</span></span></button>
 <button class="adm-tab" type="button" role="tab" data-adm-view="activities" aria-selected="false"><span class="no">4</span><span><b>活動資料管理</b><span>新增查詢修改刪除</span></span></button>
 <button class="adm-tab" type="button" role="tab" data-adm-view="export" aria-selected="false"><span class="no">5</span><span><b>顧客訂單匯出</b><span>下載 Excel 資料</span></span></button>
 </div>
@@ -1405,9 +1462,13 @@ section{padding:48px 0}
 <!-- 1 房況總覽 -->
 <div data-adm-panel="dashboard">
 <div class="adm-kpis" id="adm-kpis" aria-live="polite"></div>
+<div class="adm-room-strip" id="adm-room-strip" aria-label="七間房即時狀態：綠色可入住、深藍入住中、紅色待整理、黃色整理中、紫色待檢查或包棟"></div>
 <section class="adm-card" aria-labelledby="adm-rooms-h">
 <h2 id="adm-rooms-h">房況總覽</h2>
-<p class="sub">顏色就是狀態：<strong style="color:#0b7a5c">綠色可入住</strong>、<strong style="color:#0a3d52">深藍入住中</strong>、<strong style="color:#b42318">紅色待整理</strong>、<strong style="color:#b06f00">黃色整理中</strong>、<strong style="color:#6d4fc2">紫色待檢查</strong>。按大按鈕推進下一步即可。淡季／旺季房價可直接改，改完新訂房會自動帶入。</p>
+<p class="sub">顏色就是狀態：<strong style="color:#0b7a5c">綠色可入住</strong>、<strong style="color:#0a3d52">深藍入住中</strong>、<strong style="color:#b42318">紅色待整理</strong>、<strong style="color:#b06f00">黃色整理中</strong>、<strong style="color:#6d4fc2">紫色待檢查／包棟</strong>。按大按鈕推進下一步即可。單間與<strong>包棟</strong>的淡季／旺季價格都可直接改，改完新訂房會自動帶入。</p>
+<h3 class="adm-subhead">包棟方案（整棟鎖房）</h3>
+<div class="adm-whole-grid" id="adm-whole-grid" aria-label="包棟方案"></div>
+<h3 class="adm-subhead">單間房況</h3>
 <div class="adm-room-grid" id="adm-room-grid"></div>
 <details class="adm-add-room">
 <summary>＋ 未來新增房間（擴充房數）</summary>
@@ -1426,7 +1487,7 @@ section{padding:48px 0}
 <div data-adm-panel="schedule" hidden>
 <section class="adm-card" aria-labelledby="adm-timeline-h">
 <h2 id="adm-timeline-h">訂房時程表</h2>
-<p class="sub">在日期格子裡<strong>直接輸入日期</strong>（年／月／日），或按「前一天／後一天」慢慢看；往前查、往後查都可以。點空房格子直接訂房，點已訂格子看該筆訂單。</p>
+<p class="sub">在日期格子裡<strong>直接輸入日期</strong>（年／月／日），或按「前一天／後一天」慢慢看；往前查、往後查都可以。點空房格子直接訂房，點已訂格子看該筆訂單。<strong style="color:#6d4fc2">紫色格子是包棟</strong>：包棟期間被鎖定的房間不能再接散客；包棟 24 人不含星空房 VIII，該房仍可單獨訂。<strong>同一天上午有人退房、晚上新客人入住（換客日）時，格子會上下分兩半</strong>：上半橘色是退房客人，下半深藍（包棟為紫色）是新入住客人，中間就是整理房間的時間；上下兩半可以分別點開各自的訂單。</p>
 <div class="adm-datebar">
 <button class="adm-btn ghost" type="button" id="adm-prev-day">← 前一天</button>
 <div class="adm-field"><label for="adm-query-date">查詢日期（可直接輸入）</label>
@@ -1435,8 +1496,10 @@ section{padding:48px 0}
 <button class="adm-btn ghost" type="button" id="adm-next-day">後一天 →</button>
 </div>
 <div class="adm-legend">
-<span><i style="background:#0a3d52"></i>已訂／入住</span>
+<span><i style="background:#0a3d52"></i>單間已訂／入住</span>
+<span><i style="background:#6d4fc2"></i>包棟（整棟鎖房）</span>
 <span><i style="background:#f59e0b;border:1px solid #b06f00"></i>退房日</span>
+<span><i style="background:linear-gradient(to bottom,#f59e0b 50%,#0a3d52 50%);border:1px solid #b06f00"></i>上下分格＝換客日（上退房／下入住）</span>
 <span><i style="background:#eaf7f0;border:1px solid #0b7a5c"></i>空房</span>
 <span><i style="background:#fff;box-shadow:inset 0 0 0 3px #b42318"></i>今天</span>
 </div>
@@ -1451,11 +1514,20 @@ section{padding:48px 0}
 <div data-adm-panel="booking" hidden>
 <section class="adm-card" id="adm-form-card" aria-labelledby="adm-form-h" style="max-width:980px;margin:0 auto">
 <h2 id="adm-form-h">新增訂房</h2>
-<p class="sub">填客人資料，金額自動計算：行程單價 × 人數 ＋ 房費 × 晚數。房價與行程價格有淡旺季之分，都可以直接改數字。</p>
+<p class="sub">先選<strong>單間訂房</strong>或<strong>包棟 24／30 人</strong>，再填客人資料；金額自動計算：行程單價 × 人數 ＋ 房費（或包棟費）× 晚數。包棟會自動鎖定整棟房間，與散客訂單互斥、不能重疊。價格有淡旺季之分，都可以直接改數字。</p>
 <form id="adm-booking-form" novalidate>
 <input type="hidden" id="adm-b-id" value="" />
 <div class="adm-form-grid">
-<div class="adm-field full"><label for="adm-b-room">房間</label><select id="adm-b-room" aria-label="房間"></select></div>
+<input type="hidden" id="adm-b-type" value="room" />
+<div class="adm-field full"><label id="adm-b-type-label">訂房類型（單間或包棟）</label>
+<div class="adm-type-grid" role="group" aria-labelledby="adm-b-type-label">
+<button class="adm-type-btn" type="button" data-booking-type="room" aria-pressed="true"><b>單間訂房</b><span>選一間房，散客入住</span></button>
+<button class="adm-type-btn" type="button" data-booking-type="whole24" aria-pressed="false"><b>包棟 24 人</b><span id="adm-type-whole24-price">不含星空房 · NT$25,000／晚</span></button>
+<button class="adm-type-btn" type="button" data-booking-type="whole30" aria-pressed="false"><b>包棟 30 人</b><span id="adm-type-whole30-price">含星空房共 7 間 · NT$33,000／晚</span></button>
+</div>
+<span class="hint" id="adm-b-type-hint">包棟價格在「房況總覽」的包棟方案卡片可改淡季／旺季價。</span></div>
+<div class="adm-field full" id="adm-b-room-wrap"><label for="adm-b-room">房間</label><select id="adm-b-room" aria-label="房間"></select></div>
+<div class="adm-field full" id="adm-b-whole-wrap" hidden><div class="adm-whole-info" id="adm-b-whole-info" role="status"></div></div>
 <div class="adm-field"><label for="adm-b-checkin">入住日期（可直接輸入）</label><input type="date" id="adm-b-checkin" aria-label="入住日期，可直接輸入" required /></div>
 <div class="adm-field"><label for="adm-b-checkout">退房日期（可直接輸入）</label><input type="date" id="adm-b-checkout" aria-label="退房日期，可直接輸入" required /></div>
 <div class="adm-field"><label for="adm-b-name">客人姓名 *</label><input type="text" id="adm-b-name" autocomplete="name" placeholder="例如：陳小華" required /></div>
@@ -1467,8 +1539,8 @@ section{padding:48px 0}
 <span class="hint">合作平台只有 Agoda 與 Booking.com。</span></div>
 <div class="adm-field"><label for="adm-b-season">房價季節</label>
 <select id="adm-b-season" aria-label="房價季節"><option value="off">淡季價格</option><option value="peak">旺季價格</option><option value="custom">自訂金額（手動改）</option></select>
-<span class="hint">選淡季／旺季會自動帶入該房價格（在「房況總覽」可改）。</span></div>
-<div class="adm-field"><label for="adm-b-rate">本筆房費／晚（NT$）</label><input type="number" id="adm-b-rate" aria-label="本筆房費每晚，可直接修改" min="0" step="10" />
+<span class="hint">選淡季／旺季會自動帶入該房間或包棟方案價格（在「房況總覽」可改）。</span></div>
+<div class="adm-field"><label for="adm-b-rate" id="adm-b-rate-label">本筆房費／晚（NT$）</label><input type="number" id="adm-b-rate" aria-label="本筆房費每晚，可直接修改" min="0" step="10" />
 <span class="hint">特殊價格直接改這格即可。</span></div>
 <div class="adm-field"><label for="adm-b-pay-status">是否已匯款</label>
 <select id="adm-b-pay-status" aria-label="是否已匯款"><option value="none">尚未匯款</option><option value="part">已匯訂金</option><option value="full">已全額匯款</option></select></div>
@@ -1557,7 +1629,7 @@ section{padding:48px 0}
 <div data-adm-panel="export" hidden>
 <section class="adm-card" aria-labelledby="adm-export-h">
 <h2 id="adm-export-h">顧客訂單匯出</h2>
-<p class="sub">選日期範圍（不選就是全部）與來源，按大按鈕下載 Excel 可開啟的 CSV，含客人姓名、電話、房間、金額與匯款狀態。</p>
+<p class="sub">選日期範圍（不選就是全部）與來源，按大按鈕下載 Excel 可開啟的 CSV，含客人姓名、電話、訂房類型（單間／包棟）、房間、金額與匯款狀態。</p>
 <div class="adm-export-bar">
 <div class="adm-field"><label for="adm-export-from">入住日 從（可留空）</label><input type="date" id="adm-export-from" aria-label="匯出入住日起，可直接輸入" /></div>
 <div class="adm-field"><label for="adm-export-to">入住日 到（可留空）</label><input type="date" id="adm-export-to" aria-label="匯出入住日訖，可直接輸入" /></div>
@@ -1591,9 +1663,10 @@ section{padding:48px 0}
 <a href="/o2/#system">← 回 O2 精品會館</a>
 <span class="doc-crumb">/o2/proposal</span>
 <nav class="doc-switch" aria-label="文件切換">
-<a href="/o2/admin/">儀表板</a>
+<a href="/o2/housekeeping-x7k9m4q2/">儀表板</a>
 <a href="/o2/proposal/" aria-current="page">企劃書</a>
 <a href="/o2/requirements/">需求表</a>
+<a href="/o2/">回 O2 會館</a>
 </nav>
 </div>
 </header>
@@ -1602,172 +1675,193 @@ section{padding:48px 0}
 <article class="doc-paper">
 <p class="doc-kicker">O2 PENGHU · HOUSEKEEPING SYSTEM PROPOSAL</p>
 <h1>O2 房務系統製作企劃書</h1>
-<p class="doc-subtitle">為澎湖 O2 精品會館打造一套貼合民宿實際營運的房務管理系統：房況一眼看清、訂房不再靠記憶、清潔派工有依據、包棟與散客不打架。</p>
+<p class="doc-subtitle">依目前已完成的房務後臺試作版修訂：五大功能——房況總覽、訂房時程表、新增訂房、活動資料管理、顧客訂單匯出。大字體、大按鈕、顏色分狀態，操作人員一看就懂；正式版再接資料庫、登入與 Agoda／Booking.com 串接。</p>
 
 <div class="doc-meta">
-<div><span>文件版本</span><b>v0.1 草案</b></div>
-<div><span>撰寫日期</span><b>2026-12-14</b></div>
-<div><span>適用對象</span><b>O2 精品會館（澎湖）</b></div>
-<div><span>文件路徑</span><b>/o2/proposal</b></div>
+<div><span>文件版本</span><b>v0.2（依試作版修訂）</b></div>
+<div><span>修訂日期</span><b>2026-12-14</b></div>
+<div><span>目前狀態</span><b>後臺試作版已可操作</b></div>
+<div><span>後臺路徑</span><b>非公開路徑（不使用 /admin）</b></div>
 </div>
+
+<div class="callout warn"><p><strong>先講清楚：</strong>目前房務後臺是<strong>試作版</strong>，用來確認操作流程與畫面，資料是示範資料、重新整理會回到示範狀態，也還沒有登入保護，<strong>請勿填入真實客人資料</strong>。後臺不使用容易被猜到的 <strong>/admin</strong> 路徑，改用非公開的長路徑，正式路徑另行交付業主、不寫在公開文件裡。本企劃書把「試作版已完成」與「正式版要補」分開寫，業主確認流程後，再進入正式開發。</p></div>
 
 <nav class="doc-toc" aria-label="企劃書目錄">
 <b>目錄</b>
 <ol>
-<li><a href="/o2/proposal/" data-doc-anchor="pp-1">專案背景與目標</a></li>
-<li><a href="/o2/proposal/" data-doc-anchor="pp-2">現況分析</a></li>
-<li><a href="/o2/proposal/" data-doc-anchor="pp-3">系統範圍</a></li>
-<li><a href="/o2/proposal/" data-doc-anchor="pp-4">功能規劃</a></li>
-<li><a href="/o2/proposal/" data-doc-anchor="pp-5">使用者角色與權限</a></li>
-<li><a href="/o2/proposal/" data-doc-anchor="pp-6">系統架構建議</a></li>
-<li><a href="/o2/proposal/" data-doc-anchor="pp-7">資料模型概要</a></li>
-<li><a href="/o2/proposal/" data-doc-anchor="pp-8">開發階段與時程初估</a></li>
+<li><a href="/o2/proposal/" data-doc-anchor="pp-1">專案背景與目前進度</a></li>
+<li><a href="/o2/proposal/" data-doc-anchor="pp-2">會館現況（房間、包棟、價格）</a></li>
+<li><a href="/o2/proposal/" data-doc-anchor="pp-3">系統範圍：試作版與正式版</a></li>
+<li><a href="/o2/proposal/" data-doc-anchor="pp-4">五大功能規劃</a></li>
+<li><a href="/o2/proposal/" data-doc-anchor="pp-5">操作原則與權限</a></li>
+<li><a href="/o2/proposal/" data-doc-anchor="pp-6">系統架構：試作版與正式版</a></li>
+<li><a href="/o2/proposal/" data-doc-anchor="pp-7">資料模型（依現行後臺）</a></li>
+<li><a href="/o2/proposal/" data-doc-anchor="pp-8">後續階段</a></li>
 <li><a href="/o2/proposal/" data-doc-anchor="pp-9">驗收方式</a></li>
 <li><a href="/o2/proposal/" data-doc-anchor="pp-10">風險與對策</a></li>
-<li><a href="/o2/proposal/" data-doc-anchor="pp-11">待決策事項</a></li>
+<li><a href="/o2/proposal/" data-doc-anchor="pp-11">待業主確認事項</a></li>
 </ol>
 </nav>
 
-<h2 id="pp-1"><span class="no">01</span>專案背景與目標</h2>
-<p>O2 精品會館位於澎湖縣馬公市東衛里 6-10 號（澎湖縣民宿 0821 號），共有 7 間客房，房型涵蓋 2 人海景房、4 人庭園／景觀／海景房、6 人景觀與星空海景房，並提供 24 人（不含星空房）與 30 人（含星空房）兩種包棟方案。目前訂房以電話為主（06-9211778、0934-080856、0975-870128）。</p>
-<p>本企劃的目標，是把「房況、訂單、入住、清潔、收款」五件事從紙本與記憶，搬進一套專為會館設計的房務系統後臺（<strong>/o2/admin</strong>），讓任何一位值班人員打開系統，就能回答三個問題：<strong>今天誰入住、哪間房還沒清、這個月賣了多少</strong>。</p>
-<div class="callout"><p><strong>核心目標：</strong>① 房況零誤差——杜絕超賣與撞房；② 包棟與散客自動互斥；③ 清潔狀態即時可見；④ 旺季多人同時操作不亂；⑤ 資料留在自己手上，可備份、可匯出。</p></div>
-
-<h2 id="pp-2"><span class="no">02</span>現況分析</h2>
+<h2 id="pp-1"><span class="no">01</span>專案背景與目前進度</h2>
+<p>O2 精品會館位於澎湖縣馬公市東衛里 6-10 號（澎湖縣民宿 0821 號），共 7 間客房，房號照會館原編號 <strong>I、II、III、V、VI、VII、VIII（沒有 IV）</strong>，另有包棟 24 人（不含星空房 VIII）與包棟 30 人（含星空房）兩種方案。訂房管道包含電話（06-9211778、0934-080856、0975-870128）、LINE、現場，以及合作平台 <strong>Agoda</strong> 與 <strong>Booking.com</strong>。</p>
+<p>房務後臺試作版已完成並上線預覽，設計原則是把操作人員當第一次用系統的人：<strong>一次只做一件事、字體與按鈕放大、顏色就是狀態、日期可直接輸入往回查</strong>，手機、平板、電腦都能看、能操作。</p>
 <table class="doc-table">
-<thead><tr><th>項目</th><th>現況</th><th>痛點</th></tr></thead>
+<thead><tr><th>項目</th><th>目前狀態</th></tr></thead>
 <tbody>
-<tr><td data-label="項目">客房規模</td><td data-label="現況">7 間房，2–6 人房型，另有 24／30 人包棟</td><td data-label="痛點">包棟與散客同時接單時，容易人工判斷失誤</td></tr>
-<tr><td data-label="項目">訂房管道</td><td data-label="現況">電話訂房為主，官網展示房型與價格</td><td data-label="痛點">接電話當下若查不到即時房況，需回電確認</td></tr>
-<tr><td data-label="項目">價格結構</td><td data-label="現況">平日／假日同價，NT$3,180–8,680；包棟 NT$25,000／33,000</td><td data-label="痛點">連假、旺季調價靠人工記憶，報價不一致</td></tr>
-<tr><td data-label="項目">房務清潔</td><td data-label="現況">退房後人工安排清潔</td><td data-label="痛點">哪間已清、哪間待清，交班時容易漏接</td></tr>
-<tr><td data-label="項目">營運紀錄</td><td data-label="現況">訂單與收款紀錄分散</td><td data-label="痛點">月底結算、查歷史客人、算住房率都耗時</td></tr>
+<tr><td data-label="項目">後臺介面</td><td data-label="目前狀態">五大功能已完成試作：房況總覽、訂房時程表、新增訂房、活動資料管理、顧客訂單匯出，含客人確認單列印預覽</td></tr>
+<tr><td data-label="項目">資料保存</td><td data-label="目前狀態">示範資料，重新整理即重置；正式版接資料庫後才保存、多人同步</td></tr>
+<tr><td data-label="項目">登入權限</td><td data-label="目前狀態">試作版無登入；正式版需帳號登入與角色權限後才能放真實客人資料</td></tr>
+<tr><td data-label="項目">平台串接</td><td data-label="目前狀態">訂房來源已可標記 Agoda／Booking.com；自動抓訂單需業主授權後走通路管理系統或官方 API（見第 08 節）</td></tr>
 </tbody>
 </table>
-<p>澎湖旅遊有明顯淡旺季與連假尖峰，系統設計必須假設：<strong>旺季時電話連續進來、多人同時查房況與建單</strong>，且現場網路品質不一，操作要快、畫面要能在手機上完成。</p>
+<div class="callout"><p><strong>核心目標：</strong>① 房況一眼看清、不撞房；② 包棟與散客自動互斥；③ 同日換客（上午退房、晚上入住）一眼看懂；④ 房價與活動價分淡旺季、可直接改；⑤ 金額自動計算，確認單列印給客人簽名。</p></div>
 
-<h2 id="pp-3"><span class="no">03</span>系統範圍</h2>
-<h3>本期包含（In Scope）</h3>
+<h2 id="pp-2"><span class="no">02</span>會館現況（房間、包棟、價格）</h2>
+<table class="doc-table">
+<thead><tr><th>房間</th><th>房型</th><th>可住</th><th>淡季價／晚</th><th>旺季價／晚</th></tr></thead>
+<tbody>
+<tr><td data-label="房間">ROOM I</td><td data-label="房型">庭園景觀四人房</td><td data-label="可住">4 人</td><td data-label="淡季價">NT$4,180</td><td data-label="旺季價">暫同淡季，待業主填</td></tr>
+<tr><td data-label="房間">ROOM II</td><td data-label="房型">精緻景觀六人房</td><td data-label="可住">6 人</td><td data-label="淡季價">NT$5,180</td><td data-label="旺季價">暫同淡季，待業主填</td></tr>
+<tr><td data-label="房間">ROOM III</td><td data-label="房型">精緻浴缸四人房</td><td data-label="可住">4 人</td><td data-label="淡季價">NT$4,180</td><td data-label="旺季價">暫同淡季，待業主填</td></tr>
+<tr><td data-label="房間">ROOM V</td><td data-label="房型">高級海景雙人房</td><td data-label="可住">2 人</td><td data-label="淡季價">NT$3,180</td><td data-label="旺季價">暫同淡季，待業主填</td></tr>
+<tr><td data-label="房間">ROOM VI</td><td data-label="房型">精緻景觀四人房</td><td data-label="可住">4 人</td><td data-label="淡季價">NT$4,180</td><td data-label="旺季價">暫同淡季，待業主填</td></tr>
+<tr><td data-label="房間">ROOM VII</td><td data-label="房型">豪華海景四人房</td><td data-label="可住">4 人</td><td data-label="淡季價">NT$4,480</td><td data-label="旺季價">暫同淡季，待業主填</td></tr>
+<tr><td data-label="房間">ROOM VIII</td><td data-label="房型">星空海景六人房</td><td data-label="可住">6 人</td><td data-label="淡季價">NT$8,680</td><td data-label="旺季價">暫同淡季，待業主填</td></tr>
+<tr><td data-label="房間"><strong>包棟 24 人</strong></td><td data-label="房型">不含星空房 VIII，鎖定其餘 6 間</td><td data-label="可住">24 人</td><td data-label="淡季價">NT$25,000</td><td data-label="旺季價">暫同淡季，待業主填</td></tr>
+<tr><td data-label="房間"><strong>包棟 30 人</strong></td><td data-label="房型">含星空房共 7 間</td><td data-label="可住">30 人</td><td data-label="淡季價">NT$33,000</td><td data-label="旺季價">暫同淡季，待業主填</td></tr>
+</tbody>
+</table>
+<p>房間數未來可增加：試作版已預留「新增房間」擴充（填名稱、人數、淡旺季價即可加入房況與時程表）。活動行程已建四項——跳島行程、北海／南海行程、機車租賃、烤肉食材——價格尚未設定，由業主在「活動資料管理」填入淡季／旺季價後，訂房時自動帶入。</p>
+
+<h2 id="pp-3"><span class="no">03</span>系統範圍：試作版與正式版</h2>
+<h3>試作版已完成（房務後臺試作版）</h3>
 <ul>
-<li>房況日曆與訂房管理（散客、包棟、保留房、維修封房）</li>
-<li>入住／退房作業與客人資料紀錄</li>
-<li>房務清潔狀態與派工清單</li>
-<li>價格方案（平假日、連假、旺季）與訂金／尾款紀錄</li>
-<li>營運報表（住房率、營收、來源統計）與資料匯出</li>
-<li>帳號權限與操作紀錄</li>
+<li>五大功能：房況總覽、訂房時程表、新增訂房、活動資料管理（增刪改查）、顧客訂單匯出（Excel CSV）</li>
+<li>單間與包棟 24／30 人訂房，包棟自動鎖房、與散客互斥，撞房自動擋下並提示</li>
+<li>房間、包棟、活動皆有淡季／旺季價格，可直接修改，訂房自動帶入、本筆可再手動調整</li>
+<li>換客日上下分格顯示、日期直接輸入查詢（可往回查過去日期）</li>
+<li>客人確認單列印預覽（業主先看預覽，再列印給客人簽名）與下載</li>
+<li>手機、平板、電腦響應式排版</li>
 </ul>
-<h3>本期不包含（Out of Scope，後續評估）</h3>
+<h3>正式版要補（確認流程後開發）</h3>
+<ul>
+<li>資料庫保存與多人同步、每日備份與還原</li>
+<li>帳號登入與角色權限（業主／櫃檯／房務），操作紀錄留痕</li>
+<li>Agoda／Booking.com 訂單串接（通路管理系統或官方 API，需業主授權）</li>
+<li>依業主確認結果，評估營運報表（住房率、營收、來源統計）與提醒通知是否納入</li>
+</ul>
+<h3>本期不包含（後續評估）</h3>
 <ul>
 <li>官網線上訂房與線上金流（信用卡、LINE Pay 等）</li>
-<li>OTA 通道串接（Booking.com、Agoda 等房況同步）</li>
 <li>電子發票、門鎖／房卡硬體整合、會計系統串接</li>
 </ul>
-<p>上述項目先在<a href="/o2/requirements/" style="color:var(--d-sea)">需求表</a>中確認意願與優先順序，架構預留擴充空間，但不列入第一期交付，避免範圍膨脹拖慢上線。</p>
 
-<h2 id="pp-4"><span class="no">04</span>功能規劃</h2>
+<h2 id="pp-4"><span class="no">04</span>五大功能規劃</h2>
 <table class="doc-table">
-<thead><tr><th>模組</th><th>主要功能</th><th>優先級</th></tr></thead>
+<thead><tr><th>功能</th><th>內容（依現行後臺）</th><th>狀態</th></tr></thead>
 <tbody>
-<tr><td data-label="模組"><strong>房況日曆</strong></td><td data-label="主要功能">以月／週檢視 7 間房與包棟狀態；空房、已訂、已入住、待清、維修以顏色區分；點選日期直接建單</td><td data-label="優先級"><span class="pill must">必備</span></td></tr>
-<tr><td data-label="模組"><strong>訂房管理</strong></td><td data-label="主要功能">新增／修改／取消訂單；入住與退房日期、人數、房型、來源（電話、LINE、現場、OTA）；撞房與包棟互斥自動檢查</td><td data-label="優先級"><span class="pill must">必備</span></td></tr>
-<tr><td data-label="模組"><strong>包棟管理</strong></td><td data-label="主要功能">24 人／30 人方案一鍵鎖定整棟或排除星空房；包棟期間散客訂單自動阻擋並提示</td><td data-label="優先級"><span class="pill must">必備</span></td></tr>
-<tr><td data-label="模組"><strong>入住／退房</strong></td><td data-label="主要功能">今日入住與退房清單；登記證件資訊、押金、加床／早餐等加購項目；提前入住與延遲退房標記</td><td data-label="優先級"><span class="pill must">必備</span></td></tr>
-<tr><td data-label="模組"><strong>房務清潔</strong></td><td data-label="主要功能">退房自動產生清潔任務；待清／清潔中／已完成狀態；指派人員與完成時間；手機快速回報</td><td data-label="優先級"><span class="pill must">必備</span></td></tr>
-<tr><td data-label="模組"><strong>價格與收款</strong></td><td data-label="主要功能">房型基本價、假日／連假／旺季價格表；訂金、尾款、退款紀錄；訂單金額自動計算</td><td data-label="優先級"><span class="pill must">必備</span></td></tr>
-<tr><td data-label="模組"><strong>客人資料</strong></td><td data-label="主要功能">姓名、電話、入住歷史、備註（過敏、特殊需求）；以電話快速查詢回頭客</td><td data-label="優先級"><span class="pill should">重要</span></td></tr>
-<tr><td data-label="模組"><strong>營運報表</strong></td><td data-label="主要功能">每日／每月住房率、營收、平均房價、訂單來源；CSV 匯出供會計使用</td><td data-label="優先級"><span class="pill should">重要</span></td></tr>
-<tr><td data-label="模組"><strong>通知提醒</strong></td><td data-label="主要功能">明日入住提醒、訂金未到帳提醒、待清未完成提醒（站內／Email／LINE，依需求表確認）</td><td data-label="優先級"><span class="pill should">重要</span></td></tr>
-<tr><td data-label="模組"><strong>權限與紀錄</strong></td><td data-label="主要功能">老闆／櫃檯／房務三種角色；誰建單、誰改價、誰取消全程留痕</td><td data-label="優先級"><span class="pill must">必備</span></td></tr>
+<tr><td data-label="功能"><strong>1 房況總覽</strong></td><td data-label="內容">只看今天：可入住／入住中／待整理／待檢查間數與今日入退房組數；7 間房卡以顏色分狀態（綠可入住、深藍入住中、紅待整理、黃整理中、紫待檢查／包棟），按大按鈕推進下一步（辦理入住→辦理退房→開始整理→整理完畢→檢查通過，含維修封房）；換客日房卡直接寫明「上午退房→晚上入住」；包棟方案卡與每間房的淡旺季價可直接改；可新增房間擴充</td><td data-label="狀態"><span class="pill must">試作完成</span></td></tr>
+<tr><td data-label="功能"><strong>2 訂房時程表</strong></td><td data-label="內容">日期可直接輸入跳轉（往前、往後查都可以），另有前一天／回到今天／後一天按鈕；以查詢日起 7 天呈現每間房空房／入住／退房日，包棟紫色鎖房；<strong>換客日格子上下分兩半</strong>（上橘退房客人、下深藍或紫色新入住客人，上下可分別點開訂單）；點空房直接訂房、點已訂格看該筆訂單；下方列出該日每間房情況</td><td data-label="狀態"><span class="pill must">試作完成</span></td></tr>
+<tr><td data-label="功能"><strong>3 新增訂房</strong></td><td data-label="內容">先選單間／包棟 24 人／包棟 30 人；填入住退房日期（可直接輸入）、客人姓名、電話、地址（不強制）、人數、來源（電話／LINE／現場／Agoda／Booking.com）、是否已匯款（尚未匯款／已匯訂金／已全額匯款）與已收金額；選淡季／旺季自動帶入房費或包棟費，本筆可手動改；活動行程點按鈕加入，單價×數量自動計算；<strong>總金額＝房費（包棟費）×晚數＋行程小計</strong>，並算待收尾款；撞房與包棟重疊自動擋下；可修改、取消訂單</td><td data-label="狀態"><span class="pill must">試作完成</span></td></tr>
+<tr><td data-label="功能"><strong>列印預覽（確認單）</strong></td><td data-label="內容">業主先看客人確認單預覽：客人資料、房型或包棟包含房間、日期晚數、行程明細、總金額、匯款狀態與尾款，含客人與會館簽名欄；可下載確認單或用瀏覽器列印 A4 交客人確認簽名</td><td data-label="狀態"><span class="pill must">試作完成</span></td></tr>
+<tr><td data-label="功能"><strong>4 活動資料管理</strong></td><td data-label="內容">活動完整增刪改查：關鍵字查詢＋類別／狀態篩選；新增與編輯名稱、類別、計價單位（每人／台／份／組／次）、淡季／旺季價格、時間、說明、啟用／停用；刪除兩段式確認防誤刪；停用活動不出現在訂房頁，改價只影響新訂房、已建訂單金額不變</td><td data-label="狀態"><span class="pill must">試作完成</span></td></tr>
+<tr><td data-label="功能"><strong>5 顧客訂單匯出</strong></td><td data-label="內容">依入住日期範圍（可留空＝全部）與訂房來源篩選，下載 Excel 可開啟的 CSV：客人姓名、電話、地址、訂房類型（單間／包棟）、房間、日期晚數、人數、來源、房費、行程明細、總金額、匯款狀態、已收與尾款、備註</td><td data-label="狀態"><span class="pill must">試作完成</span></td></tr>
+<tr><td data-label="功能"><strong>正式版基礎</strong></td><td data-label="內容">資料庫保存、多人同步、登入權限、備份還原、操作紀錄；Agoda／Booking.com 自動帶入訂單並同步房量，避免平台與現場重複賣房</td><td data-label="狀態"><span class="pill should">正式版</span></td></tr>
 </tbody>
 </table>
 
-<h2 id="pp-5"><span class="no">05</span>使用者角色與權限</h2>
+<h2 id="pp-5"><span class="no">05</span>操作原則與權限</h2>
+<p><strong>操作原則（試作版已落實）：</strong>五個大分頁一次只做一件事；字體與按鈕放大、區塊分明；房況用顏色區分且每種顏色都有文字標籤，不靠猜；日期一律可直接輸入，不必一直按下一天；重要動作有確認（活動刪除兩段式確認）、錯誤訊息直接講怎麼改（例如包棟衝突會指出哪間房、哪筆訂單）。</p>
+<p><strong>權限（正式版規劃）：</strong>試作版沒有登入、任何人都能改價格，僅供流程確認。正式版後臺<strong>不使用只有 admin 的可猜測路徑</strong>（例如 /o2/admin），改用非公開長路徑且不在官網公開連結；但路徑隱藏只是減少被掃描的機會，<strong>真正的保護是帳號登入、角色權限與登入失敗限制</strong>。正式版分三種角色：</p>
 <table class="doc-table">
 <thead><tr><th>角色</th><th>可操作範圍</th></tr></thead>
 <tbody>
-<tr><td data-label="角色"><strong>老闆／管理員</strong></td><td data-label="可操作範圍">全部功能：價格設定、帳號管理、報表、資料匯出、取消與退款核准</td></tr>
-<tr><td data-label="角色"><strong>櫃檯／接單人員</strong></td><td data-label="可操作範圍">查房況、建單與改單、入住退房、收款紀錄；不可改價格表與刪除紀錄</td></tr>
-<tr><td data-label="角色"><strong>房務人員</strong></td><td data-label="可操作範圍">只看清潔清單與房間狀態，回報清潔進度；看不到客人個資與金額</td></tr>
+<tr><td data-label="角色"><strong>業主／管理員</strong></td><td data-label="可操作範圍">全部功能：改房價與活動價、帳號管理、匯出、取消訂單</td></tr>
+<tr><td data-label="角色"><strong>櫃檯／接單人員</strong></td><td data-label="可操作範圍">查房況與時程表、新增／修改訂房、列印確認單、匯出；不可改價格表</td></tr>
+<tr><td data-label="角色"><strong>房務人員</strong></td><td data-label="可操作範圍">看房況總覽與整理狀態、推進整理進度；看不到客人電話、地址與金額</td></tr>
 </tbody>
 </table>
-<p>客人個資（證件號碼等）僅管理員與櫃檯可見，房務角色完全遮蔽；所有敏感操作寫入操作紀錄，事後可追溯。</p>
 
-<h2 id="pp-6"><span class="no">06</span>系統架構建議</h2>
-<p>前臺展示頁（O2 官網）維持靜態網站即可；房務後臺需要登入、資料庫與多人同時操作，必須有後端服務。以下為建議架構，實際選型在需求表確認部署偏好後定案：</p>
+<h2 id="pp-6"><span class="no">06</span>系統架構：試作版與正式版</h2>
 <table class="doc-table">
-<thead><tr><th>層級</th><th>建議</th><th>理由</th></tr></thead>
+<thead><tr><th>層級</th><th>試作版（目前）</th><th>正式版（規劃）</th></tr></thead>
 <tbody>
-<tr><td data-label="層級">前端</td><td data-label="建議">響應式網頁（手機／平板／電腦共用一套）</td><td data-label="理由">房務人員用手機回報、櫃檯用電腦接單，不需安裝 App</td></tr>
-<tr><td data-label="層級">後端</td><td data-label="建議">FastAPI（Python）或 PHP，依維護偏好擇一</td><td data-label="理由">兩者皆為團隊熟悉技術；重點在資料一致性與撞房檢查</td></tr>
-<tr><td data-label="層級">資料庫</td><td data-label="建議">PostgreSQL（或 MySQL）</td><td data-label="理由">交易與鎖定機制成熟，能保證同一間房不被重複預訂</td></tr>
-<tr><td data-label="層級">部署</td><td data-label="建議">Docker 容器化；雲端主機或會館自有主機＋加密隧道</td><td data-label="理由">備份與搬遷容易；後臺不直接暴露於公網，降低被攻擊面</td></tr>
-<tr><td data-label="層級">備份</td><td data-label="建議">每日自動備份＋異地一份，保留至少 30 天</td><td data-label="理由">訂單資料是營運命脈，必須可還原</td></tr>
-<tr><td data-label="層級">安全</td><td data-label="建議">HTTPS、強密碼與登入保護、操作紀錄、最小權限</td><td data-label="理由">含客人個資，須符合個資保護基本要求</td></tr>
+<tr><td data-label="層級">前端</td><td data-label="試作版">響應式網頁，手機／平板／電腦共用一套介面</td><td data-label="正式版">沿用同一套介面，改接後端資料</td></tr>
+<tr><td data-label="層級">資料</td><td data-label="試作版">頁面內示範資料，重新整理重置</td><td data-label="正式版">資料庫保存（PostgreSQL 或 MySQL），撞房檢查在資料庫層把關，多人同時建單不超賣</td></tr>
+<tr><td data-label="層級">登入與後臺路徑</td><td data-label="試作版">無登入，公開預覽；路徑已改為非公開長路徑，不再使用 /admin</td><td data-label="正式版">非公開長路徑＋不在官網公開連結；帳號登入＋角色權限＋操作紀錄＋登入失敗限制，HTTPS 加密</td></tr>
+<tr><td data-label="層級">部署</td><td data-label="試作版">GitHub Pages 靜態頁面</td><td data-label="正式版">後端服務（雲端主機或會館自有主機），每日自動備份＋異地一份</td></tr>
+<tr><td data-label="層級">平台串接</td><td data-label="試作版">來源手動標記 Agoda／Booking.com</td><td data-label="正式版">需經業主授權，接通路管理系統或平台官方 API 自動帶入訂單、同步房量</td></tr>
 </tbody>
 </table>
-<div class="callout warn"><p><strong>架構提醒：</strong>GitHub Pages 只能放靜態頁面，企劃書與需求表放這裡沒問題；房務後臺的登入與資料儲存需部署在上述後端環境，前端介面可由同一服務提供。</p></div>
+<div class="callout warn"><p><strong>提醒：</strong>GitHub Pages 只能放靜態頁面，試作版、企劃書與需求表放這裡沒問題；正式版的登入與資料儲存必須部署在後端環境，上線前不要把真實客人資料填進試作版。</p></div>
 
-<h2 id="pp-7"><span class="no">07</span>資料模型概要</h2>
+<h2 id="pp-7"><span class="no">07</span>資料模型（依現行後臺）</h2>
 <table class="doc-table">
-<thead><tr><th>資料實體</th><th>關鍵欄位（概要）</th></tr></thead>
+<thead><tr><th>資料</th><th>欄位（與試作版一致）</th></tr></thead>
 <tbody>
-<tr><td data-label="實體"><strong>客房 Room</strong></td><td data-label="關鍵欄位">房號／房型、人數上限、基本價格、狀態（啟用／維修）</td></tr>
-<tr><td data-label="實體"><strong>訂單 Booking</strong></td><td data-label="關鍵欄位">客人、入住／退房日、房間或包棟方案、人數、來源、狀態（保留／確認／入住／退房／取消／No-show）</td></tr>
-<tr><td data-label="實體"><strong>客人 Guest</strong></td><td data-label="關鍵欄位">姓名、電話、證件資訊、備註、歷史訂單</td></tr>
-<tr><td data-label="實體"><strong>收款 Payment</strong></td><td data-label="關鍵欄位">訂單、類型（訂金／尾款／退款／加購）、金額、方式、時間、經手人</td></tr>
-<tr><td data-label="實體"><strong>清潔任務 Housekeeping</strong></td><td data-label="關鍵欄位">房間、日期、狀態、指派人員、完成時間、備註</td></tr>
-<tr><td data-label="實體"><strong>價格方案 Rate</strong></td><td data-label="關鍵欄位">房型、日期區間（平日／假日／連假／旺季）、價格</td></tr>
-<tr><td data-label="實體"><strong>使用者與紀錄 User / Audit</strong></td><td data-label="關鍵欄位">帳號、角色、操作內容與時間</td></tr>
+<tr><td data-label="資料"><strong>客房 Room</strong></td><td data-label="欄位">房號（I、II、III、V、VI、VII、VIII，未來可新增）、房型名稱、可住人數、淡季價、旺季價、即時狀態（可入住／已預訂待入住／入住中／已退房待整理／整理中／整理完畢待檢查／維修封房）</td></tr>
+<tr><td data-label="資料"><strong>包棟方案 WholePlan</strong></td><td data-label="欄位">方案名稱（24 人不含 VIII／30 人含 VIII）、人數上限、淡季價、旺季價、鎖定房間清單</td></tr>
+<tr><td data-label="資料"><strong>訂單 Booking</strong></td><td data-label="欄位">訂房類型（單間／包棟）、房間或鎖定房間、入住／退房日期、客人姓名、電話、地址（選填）、人數、來源（電話／LINE／現場／Agoda／Booking.com）、本筆每晚房費、匯款狀態、已收金額、備註；總金額與尾款由系統計算</td></tr>
+<tr><td data-label="資料"><strong>活動 Activity</strong></td><td data-label="欄位">名稱、類別、計價單位、淡季價、旺季價、時間、說明、啟用／停用</td></tr>
+<tr><td data-label="資料"><strong>訂單行程項目</strong></td><td data-label="欄位">活動名稱、單價、數量、單位（下單當下價格快照，活動改價不影響已建訂單）</td></tr>
+<tr><td data-label="資料"><strong>使用者與紀錄（正式版）</strong></td><td data-label="欄位">帳號、角色、誰建單／改價／取消的操作紀錄與時間</td></tr>
 </tbody>
 </table>
-<p>撞房檢查在資料庫層以日期區間互斥約束把關，不只靠前端判斷，避免多人同時建單時出現超賣。</p>
 
-<h2 id="pp-8"><span class="no">08</span>開發階段與時程初估</h2>
-<p>以下為初估工期，待需求表確認範圍後再排定正式時程；每階段結束皆有可操作版本驗收，不做一次性大交付。</p>
+<h2 id="pp-8"><span class="no">08</span>後續階段</h2>
 <table class="doc-table">
-<thead><tr><th>階段</th><th>內容</th><th>初估</th></tr></thead>
+<thead><tr><th>階段</th><th>內容</th></tr></thead>
 <tbody>
-<tr><td data-label="階段"><strong>階段 0：需求確認</strong></td><td data-label="內容">填寫需求表、確認價格規則與包棟規則、盤點現有訂單資料格式</td><td data-label="初估">1 週</td></tr>
-<tr><td data-label="階段"><strong>階段 1：核心 MVP</strong></td><td data-label="內容">登入權限、房況日曆、訂房／包棟管理、入住退房、收款紀錄</td><td data-label="初估">3–4 週</td></tr>
-<tr><td data-label="階段"><strong>階段 2：房務與報表</strong></td><td data-label="內容">清潔派工、客人資料、價格方案、營運報表與匯出、通知提醒</td><td data-label="初估">2–3 週</td></tr>
-<tr><td data-label="階段"><strong>階段 3：上線與陪跑</strong></td><td data-label="內容">舊資料匯入、人員教育訓練、正式上線、旺季前壓力檢查與調整</td><td data-label="初估">1–2 週</td></tr>
+<tr><td data-label="階段"><strong>階段 0：試作確認（進行中）</strong></td><td data-label="內容">業主實際操作試作版五大功能，確認流程、顏色、字體與確認單格式；填入旺季房價、包棟旺季價與四項活動的淡旺季價格；填寫需求表確認正式版範圍</td></tr>
+<tr><td data-label="階段"><strong>階段 1：正式版基礎</strong></td><td data-label="內容">後端與資料庫、登入權限、資料保存與備份；試作版介面接上真實資料；匯入既有未來訂單</td></tr>
+<tr><td data-label="階段"><strong>階段 2：平台串接</strong></td><td data-label="內容">Agoda／Booking.com 訂單帶入與房量同步。兩條路擇一：接現成通路管理系統（較快、月費制）或申請平台官方連接夥伴 API（審核較久、資料自主）；皆需業主在平台後台授權</td></tr>
+<tr><td data-label="階段"><strong>階段 3：上線陪跑</strong></td><td data-label="內容">人員教育訓練（以實際接單、換客日、包棟情境演練）、正式上線、旺季前檢查與調整</td></tr>
 </tbody>
 </table>
+<p>各階段工期於需求表確認範圍與串接路線後再排定，不先承諾未確認的時程。</p>
 
 <h2 id="pp-9"><span class="no">09</span>驗收方式</h2>
+<p>以真實情境逐項操作驗收，試作版即可先驗介面與流程，正式版再驗資料與權限：</p>
 <ul>
-<li><strong>情境驗收：</strong>以真實情境逐項測試——電話接單建單、包棟鎖房、散客撞包棟被擋下、退房自動產生清潔任務、訂金未到提醒、月底報表數字與訂單明細勾稽一致。</li>
-<li><strong>資料驗收：</strong>匯入的歷史訂單筆數與金額與原始紀錄核對一致。</li>
-<li><strong>權限驗收：</strong>房務帳號看不到金額與個資；櫃檯帳號無法修改價格表。</li>
-<li><strong>備份驗收：</strong>實際還原一次備份，確認訂單資料完整。</li>
+<li><strong>房況：</strong>7 間房狀態顏色與文字正確，按大按鈕可依序推進到檢查通過可入住；新增房間後房況與時程表同步出現。</li>
+<li><strong>時程表：</strong>直接輸入過去與未來日期都能查；換客日格子上下分兩半，上退房、下入住，各自點開正確訂單。</li>
+<li><strong>訂房：</strong>單間、包棟 24 人（VIII 仍可單訂）、包棟 30 人（全鎖）皆可建單；與既有訂單重疊時被擋下並指出衝突；淡旺季切換自動帶價、手動改價生效。</li>
+<li><strong>金額：</strong>房費×晚數＋活動單價×數量＝總金額，已收與尾款計算正確，確認單與畫面一致。</li>
+<li><strong>活動：</strong>新增、查詢、編輯、停用、刪除皆可操作；停用後訂房頁不顯示；改價後新訂房帶新價、舊訂單不變。</li>
+<li><strong>匯出與列印：</strong>依日期與來源匯出的 CSV 用 Excel 開啟欄位正確；列印預覽內容完整、簽名欄齊全。</li>
+<li><strong>裝置：</strong>手機、平板、電腦各操作一次，五大功能不擠壓、不需橫向捲動。</li>
+<li><strong>正式版追加：</strong>重新整理與換裝置資料都在；房務帳號看不到個資與金額；備份實際還原一次；平台訂單自動帶入且不重複賣房。</li>
 </ul>
 
 <h2 id="pp-10"><span class="no">10</span>風險與對策</h2>
 <table class="doc-table">
 <thead><tr><th>風險</th><th>對策</th></tr></thead>
 <tbody>
-<tr><td data-label="風險">旺季上線，現場忙亂學不會</td><td data-label="對策">避開連假與旺季尖峰上線；介面以手機操作為優先，教育訓練以實際接單情境演練</td></tr>
-<tr><td data-label="風險">舊訂單資料格式混亂</td><td data-label="對策">階段 0 先盤點；只匯入未來訂單與必要客人資料，歷史資料封存查詢</td></tr>
-<tr><td data-label="風險">現場網路不穩</td><td data-label="對策">畫面輕量、操作步驟少；關鍵清單（今日入住／清潔）可列印備用</td></tr>
-<tr><td data-label="風險">需求中途膨脹（金流、OTA）</td><td data-label="對策">第一期範圍凍結於本企劃；新需求進需求表排第二期</td></tr>
-<tr><td data-label="風險">個資外洩</td><td data-label="對策">最小權限、後臺不公開暴露、操作留痕、定期備份與還原演練</td></tr>
+<tr><td data-label="風險">把試作版當正式版用，填入真客人資料後遺失或外洩</td><td data-label="對策">試作版頁面明示示範資料與無登入；正式版上線前不填真實資料</td></tr>
+<tr><td data-label="風險">旺季價與活動價未填，報價用錯價格</td><td data-label="對策">未設定價格在畫面明示「未設定」並提示補填；業主確認價格表列入階段 0</td></tr>
+<tr><td data-label="風險">淡旺季靠人工選，選錯季節帶錯價</td><td data-label="對策">本筆金額可手動修正、確認單列印前業主再核對；正式版評估依日期自動判定季節</td></tr>
+<tr><td data-label="風險">平台訂單未同步，現場與 Agoda／Booking.com 重複賣房</td><td data-label="對策">串接完成前，平台訂單手動建入後臺並標記來源；串接後以系統房量為準</td></tr>
+<tr><td data-label="風險">旺季上線，現場忙亂學不會</td><td data-label="對策">避開連假與旺季尖峰上線；大字體大按鈕介面先行試作確認，訓練以實際情境演練</td></tr>
+<tr><td data-label="風險">後臺入口被猜到或掃描、客人個資外洩</td><td data-label="對策">不使用 /admin 等可猜測路徑，改非公開長路徑且不公開連結；正式版再加登入保護、最小權限、登入失敗限制、操作留痕、定期備份與還原演練</td></tr>
 </tbody>
 </table>
 
-<h2 id="pp-11"><span class="no">11</span>待決策事項</h2>
-<p>以下事項請於需求表逐項確認，確認結果將作為開發範圍與報價依據：</p>
+<h2 id="pp-11"><span class="no">11</span>待業主確認事項</h2>
 <ol>
-<li>訂金規則：收幾成、多久未到帳自動取消、取消退款政策。</li>
-<li>價格規則：連假與旺季如何定義、是否需要依日期批次調價。</li>
-<li>包棟規則：24 人方案排除星空房的鎖房邏輯、包棟訂金與尾款節點。</li>
-<li>通知管道：站內、Email 或 LINE 官方帳號。</li>
-<li>部署位置：雲端主機或會館自有主機；網域與 HTTPS 安排。</li>
-<li>第二期意願：官網線上訂房、金流、OTA 串接的優先順序。</li>
+<li>旺季價格：7 間房與包棟 24／30 人的旺季價（目前暫同淡季），以及旺季日期範圍如何定義、是否要系統依日期自動判定。</li>
+<li>活動價格：跳島、北海／南海、機車租賃、烤肉食材的淡季／旺季價、計價單位與說明。</li>
+<li>訂金規則：收幾成、多久未匯款取消、取消退款政策（影響匯款狀態與尾款顯示方式）。</li>
+<li>平台串接路線：通路管理系統或官方 API，並提供 Agoda／Booking.com 後台授權。</li>
+<li>正式版部署與帳號：雲端或自有主機、誰是管理員、櫃檯與房務帳號如何分配。</li>
+<li>確認單格式：列印預覽的欄位與簽名欄是否符合現場習慣，是否加會館章或條款文字。</li>
+<li>未來擴充：新增房間的房號與房型、是否需要營運報表與提醒通知。</li>
 </ol>
+<p>以上事項可於<a href="/o2/requirements/" style="color:var(--d-sea)">需求表</a>逐項確認，確認結果作為正式版開發範圍依據。</p>
 
 <div class="doc-next">
-<a href="/o2/requirements/"><span>NEXT STEP</span><b>填寫需求表 →</b><p>逐項確認功能與規則，作為開發範圍依據。</p></a>
-<a href="/o2/#system"><span>BACK</span><b>回 O2 房務系統</b><p>查看後臺、企劃書與需求表三個入口。</p></a>
+<a href="/o2/housekeeping-x7k9m4q2/"><span>TRY IT</span><b>開啟房務後臺試作版 →</b><p>五大功能實際操作一次，確認流程與畫面。</p></a>
+<a href="/o2/requirements/"><span>NEXT STEP</span><b>填寫需求表 →</b><p>逐項確認功能與規則，作為正式版開發依據。</p></a>
 </div>
 </article>
 </div>
@@ -1780,9 +1874,10 @@ section{padding:48px 0}
 <a href="/o2/#system">← 回 O2 精品會館</a>
 <span class="doc-crumb">/o2/requirements</span>
 <nav class="doc-switch" aria-label="文件切換">
-<a href="/o2/admin/">儀表板</a>
+<a href="/o2/housekeeping-x7k9m4q2/">儀表板</a>
 <a href="/o2/proposal/">企劃書</a>
 <a href="/o2/requirements/" aria-current="page">需求表</a>
+<a href="/o2/">回 O2 會館</a>
 </nav>
 </div>
 </header>
@@ -1791,37 +1886,37 @@ section{padding:48px 0}
 <article class="doc-paper">
 <p class="doc-kicker">O2 PENGHU · HOUSEKEEPING SYSTEM REQUIREMENTS</p>
 <h1>O2 房務系統需求表</h1>
-<p class="doc-subtitle">請逐項確認「需要／不需要／待討論」。建議優先級已依企劃書預先標示，確認結果將作為開發範圍與時程依據；填完後可複製或下載摘要傳回。</p>
+<p class="doc-subtitle">依企劃書 v0.2 與現行房務後臺試作版製作。請逐項確認「需要／不需要／待討論」：試作版已完成的項目，確認流程與畫面是否符合現場習慣；正式版項目，確認是否納入開發。確認結果作為正式版範圍依據，填完後可複製或下載摘要傳回。</p>
 
 <div class="doc-meta">
-<div><span>文件版本</span><b>v0.1 草案</b></div>
-<div><span>撰寫日期</span><b>2026-12-14</b></div>
-<div><span>對應企劃</span><b>/o2/proposal</b></div>
-<div><span>文件路徑</span><b>/o2/requirements</b></div>
+<div><span>文件版本</span><b>v0.2（依企劃書修訂）</b></div>
+<div><span>修訂日期</span><b>2026-12-14</b></div>
+<div><span>對應企劃</span><b>/o2/proposal（v0.2）</b></div>
+<div><span>後臺試作版</span><b>房務後臺（非公開路徑）</b></div>
 </div>
 
-<div class="callout"><p><strong>填寫說明：</strong>先填基本資料，再逐項確認功能需求與待確認問題。本頁不會自動儲存，離開前請用下方按鈕<strong>複製摘要</strong>或<strong>下載 .md 檔</strong>留存。</p></div>
+<div class="callout warn"><p><strong>先講清楚：</strong>目前房務後臺是<strong>試作版</strong>（不使用容易被猜到的 /admin 路徑，改用非公開長路徑），資料是示範資料、重新整理會回到示範狀態，也還沒有登入保護，<strong>請勿填入真實客人資料</strong>。填寫時請先實際操作試作版，再逐項確認；本頁不會自動儲存，離開前請用下方按鈕<strong>複製摘要</strong>或<strong>下載 .md 檔</strong>留存。</p></div>
 
 <h2><span class="no">A</span>基本資料</h2>
 <div class="req-form-grid">
 <div class="req-field"><label for="rq-name">填表人姓名</label><input id="rq-name" type="text" autocomplete="name" placeholder="例如：王小明" /></div>
 <div class="req-field"><label for="rq-role">角色</label>
-<select id="rq-role"><option value="">請選擇</option><option>老闆／管理員</option><option>櫃檯／接單人員</option><option>房務人員</option><option>其他</option></select></div>
+<select id="rq-role"><option value="">請選擇</option><option>業主／管理員</option><option>櫃檯／接單人員</option><option>房務人員</option><option>其他</option></select></div>
 <div class="req-field"><label for="rq-contact">聯絡方式（電話或 LINE）</label><input id="rq-contact" type="text" placeholder="方便後續確認需求" /></div>
-<div class="req-field"><label for="rq-launch">期望上線時間</label><input id="rq-launch" type="text" placeholder="例如：2027 年旺季前" /></div>
+<div class="req-field"><label for="rq-launch">期望上線時間</label><input id="rq-launch" type="text" placeholder="例如：避開連假與旺季尖峰，旺季前完成" /></div>
 <div class="req-field"><label for="rq-current">目前訂房紀錄方式</label>
 <select id="rq-current"><option value="">請選擇</option><option>紙本登記簿</option><option>Excel／Google 試算表</option><option>LINE 對話紀錄</option><option>現有系統</option><option>其他</option></select></div>
 <div class="req-field"><label for="rq-devices">主要使用裝置</label>
-<select id="rq-devices"><option value="">請選擇</option><option>手機為主</option><option>電腦為主</option><option>手機與電腦並用</option><option>平板</option></select></div>
+<select id="rq-devices"><option value="">請選擇</option><option>手機為主</option><option>平板為主</option><option>電腦為主</option><option>手機、平板與電腦並用</option></select></div>
 <div class="req-field full"><label for="rq-note">其他補充說明</label><textarea id="rq-note" placeholder="任何想先說明的營運習慣、特殊規則或期望……"></textarea></div>
 </div>
 
-<h2><span class="no">B</span>功能需求確認</h2>
-<p>優先級說明：<span class="pill must">必備</span> 第一期核心；<span class="pill should">重要</span> 第一期建議包含；<span class="pill could">加分</span> 有餘裕再做；<span class="pill later">第二期</span> 先確認意願，之後排程。</p>
+<h2><span class="no">B</span>功能需求確認（依企劃書五大功能）</h2>
+<p>狀態說明：<span class="pill must">試作完成</span> 已在房務後臺試作版可操作，請確認流程是否保留或需調整；<span class="pill should">正式版</span> 確認流程後開發；<span class="pill could">正式版評估</span> 依業主確認結果決定是否納入；<span class="pill later">本期不包含</span> 後續再評估。試作完成項目選「不需要」，代表該流程需調整或移除，請在補充說明寫明原因。</p>
 <div id="req-groups"></div>
 
-<h2><span class="no">C</span>待確認問題</h2>
-<p>以下規則會直接影響系統設計，請盡量填寫現行作法；不確定的可留空，後續再討論。</p>
+<h2><span class="no">C</span>待業主確認事項（依企劃書第 11 節）</h2>
+<p>以下事項會直接影響價格、規則與正式版開發範圍，請盡量填寫現行作法；不確定的可留空，後續再討論。</p>
 <div class="req-form-grid" id="req-questions"></div>
 
 <div class="req-actions">
@@ -1832,8 +1927,8 @@ section{padding:48px 0}
 </div>
 
 <div class="doc-next">
-<a href="/o2/proposal/"><span>REFERENCE</span><b>← 回企劃書</b><p>查看功能規劃、架構建議與開發階段。</p></a>
-<a href="/o2/#system"><span>BACK</span><b>回 O2 房務系統</b><p>查看後臺、企劃書與需求表三個入口。</p></a>
+<a href="/o2/proposal/"><span>REFERENCE</span><b>← 回企劃書</b><p>查看五大功能、試作版與正式版範圍、後續階段與驗收方式。</p></a>
+<a href="/o2/housekeeping-x7k9m4q2/"><span>TRY IT</span><b>開啟房務後臺試作版 →</b><p>五大功能實際操作一次，再回來逐項確認。</p></a>
 </div>
 </article>
 </div>
@@ -1924,7 +2019,7 @@ function route(forcedHash){
 var hash = (typeof forcedHash === 'string' && forcedHash) ? forcedHash : (location.hash || '');
 var path = location.pathname || '';
 var view = 'home';
-if (/^#\/o2\/admin(\/|$)/.test(hash) || /\/o2\/admin\/?$/.test(path)) view = 'admin';
+if (/^#\/o2\/housekeeping-x7k9m4q2(\/|$)/.test(hash) || /\/o2\/housekeeping-x7k9m4q2\/?$/.test(path)) view = 'admin';
 else if (/^#\/o2\/proposal(\/|$)/.test(hash) || /\/o2\/proposal\/?$/.test(path)) view = 'proposal';
 else if (/^#\/o2\/requirements(\/|$)/.test(hash) || /\/o2\/requirements\/?$/.test(path)) view = 'requirements';
 else if (/^#\/o2(\/|$)/.test(hash) || /\/o2\/?$/.test(path)) view = 'o2';
@@ -1974,61 +2069,59 @@ if (el) el.scrollIntoView({behavior:'smooth'});
 
 /* ---------- 需求表 ---------- */
 var REQ_GROUPS = [
-{title:'房況與訂房', code:'BOOKING', items:[
-['FR-01','房況日曆','月／週檢視 7 間房與包棟狀態，空房、已訂、入住中、待清、維修以顏色區分','must'],
-['FR-02','訂房建單與改單','新增／修改／取消訂單，記錄日期、人數、房型、訂單來源與備註','must'],
-['FR-03','撞房自動檢查','同一間房日期重疊時阻擋建單並提示衝突訂單','must'],
-['FR-04','包棟管理','24 人（不含星空房）／30 人（含星空房）一鍵鎖房，與散客訂單自動互斥','must'],
-['FR-05','保留房與維修封房','暫時保留、維修或自用封房，期間不可接單','should'],
-['FR-06','候補名單','滿房時登記候補，有空房釋出時提醒聯絡','could']
+{title:'1 房況總覽、2 訂房時程表', code:'OVERVIEW & TIMELINE', items:[
+['FR-01','房況總覽','只看今天：可入住／入住中／待整理／待檢查間數與今日入退房組數；7 間房照原編號 I、II、III、V、VI、VII、VIII（沒有 IV），顏色分狀態並附文字標籤','must'],
+['FR-02','房況狀態推進','大按鈕依序推進：辦理入住→辦理退房→開始整理→整理完畢→檢查通過可入住，含維修封房','must'],
+['FR-03','包棟方案卡與房價調整','包棟 24 人（不含星空房 VIII，淡季 NT$25,000）／30 人（含星空房，淡季 NT$33,000）；每間房與包棟的淡季／旺季價可直接改','must'],
+['FR-04','新增房間擴充','未來增加房間時，填名稱、人數、淡旺季價即可加入房況與時程表','must'],
+['FR-05','訂房時程表與日期查詢','日期可直接輸入跳轉，往前、往後查都可以，另有前一天／回到今天／後一天按鈕；以查詢日起 7 天呈現空房／入住／退房日，包棟紫色鎖房','must'],
+['FR-06','換客日上下分格','同日上午退房、晚上新客人入住時，格子上下分兩半（上橘退房客人、下深藍或紫色新入住客人），上下可分別點開訂單；房況總覽同步寫明「上午退房→晚上入住」','must']
 ]},
-{title:'入住、退房與客人', code:'FRONT DESK', items:[
-['FR-07','今日入住／退房清單','一打開就看到今天誰來、誰走、幾點到','must'],
-['FR-08','入住登記','登記證件資訊、押金、車牌或接送需求','should'],
-['FR-09','加購項目','加床、早餐、烤肉區、接送等加購與計價','should'],
-['FR-10','客人資料與歷史','以電話查詢回頭客、入住歷史與特殊需求備註','should'],
-['FR-11','No-show 與取消紀錄','未到、臨時取消的紀錄與後續處理標記','could']
+{title:'3 新增訂房與客人確認單', code:'BOOKING & CONFIRMATION', items:[
+['FR-07','單間／包棟訂房與撞房檢查','先選單間、包棟 24 人或包棟 30 人；包棟自動鎖房、與散客互斥，撞房與包棟重疊自動擋下並指出衝突','must'],
+['FR-08','客人資料與訂房來源','姓名、電話、地址（不強制）、人數、入住／退房日期（可直接輸入）；來源含電話／LINE／現場／Agoda／Booking.com','must'],
+['FR-09','匯款狀態','尚未匯款／已匯訂金／已全額匯款，並記錄已收金額與待收尾款','must'],
+['FR-10','淡旺季帶價與金額計算','選淡季／旺季自動帶入房費或包棟費，本筆可手動改；總金額＝房費（包棟費）×晚數＋行程小計','must'],
+['FR-11','活動行程加入訂房','點按鈕加入活動，單價×數量自動計算並併入總金額','must'],
+['FR-12','修改與取消訂單','已建訂單可修改、取消，修改後重新檢查撞房','must'],
+['FR-13','列印預覽（客人確認單）','業主先看預覽：客人資料、房型或包棟包含房間、日期晚數、行程明細、總金額、匯款狀態與尾款，含客人與會館簽名欄；可下載或瀏覽器列印 A4 交客人確認簽名','must']
 ]},
-{title:'房務清潔', code:'HOUSEKEEPING', items:[
-['FR-12','退房自動產生清潔任務','客人退房後自動排入待清清單，不漏房','must'],
-['FR-13','清潔狀態回報','待清／清潔中／已完成，手機快速更新','must'],
-['FR-14','清潔派工','指派房務人員，記錄完成時間與備註（如損壞回報）','should'],
-['FR-15','備品與損壞紀錄','備品補充、設備損壞拍照或文字回報','could']
+{title:'4 活動資料管理、5 顧客訂單匯出', code:'ACTIVITIES & EXPORT', items:[
+['FR-14','活動增刪改查','關鍵字查詢＋類別／狀態篩選；新增、編輯、刪除活動，刪除兩段式確認防誤刪','must'],
+['FR-15','活動欄位與價格','名稱、類別、計價單位（每人／台／份／組／次）、淡季／旺季價格、時間、說明、啟用／停用；已建四項：跳島行程、北海／南海行程、機車租賃、烤肉食材，價格待業主填入','must'],
+['FR-16','活動改價與停用規則','停用活動不出現在訂房頁；改價只影響新訂房，已建訂單金額不變','must'],
+['FR-17','顧客訂單匯出','依入住日期範圍（可留空＝全部）與訂房來源篩選，下載 Excel 可開啟的 CSV，含客人資料、訂房類型、房間、日期晚數、金額、匯款狀態與備註','must'],
+['FR-18','手機、平板、電腦都能用','響應式排版，大字體、大按鈕、區塊分明，五大功能在各裝置不擠壓、不需橫向捲動','must']
 ]},
-{title:'價格與收款', code:'RATES & PAYMENT', items:[
-['FR-16','價格方案表','平日／假日／連假／旺季分段定價，訂單自動帶入價格','must'],
-['FR-17','訂金與尾款紀錄','訂金、尾款、退款、收款方式與經手人紀錄','must'],
-['FR-18','訂金未到提醒','逾期未付訂金自動提醒，避免空等','should'],
-['FR-19','折扣與優惠碼','老客戶折扣、專案價等彈性調價（需權限）','could']
+{title:'正式版基礎：資料、權限與平台串接', code:'FORMAL RELEASE', items:[
+['FR-19','資料庫保存與多人同步','正式版接資料庫保存，換裝置資料都在；撞房檢查在資料庫層把關，多人同時建單不超賣','should'],
+['FR-20','登入、角色權限與後臺路徑','後臺不使用只有 admin 的可猜測路徑，改非公開長路徑且不在官網公開連結；業主／管理員、櫃檯／接單人員、房務人員三種角色，房務看不到客人電話、地址與金額，櫃檯不可改價格表，並加登入失敗限制','should'],
+['FR-21','操作紀錄','誰建單、改價、取消全程留痕可查','should'],
+['FR-22','每日備份與還原','每日自動備份＋異地一份，並實際還原驗證','should'],
+['FR-23','匯入既有未來訂單','正式版上線時匯入既有未來訂單，避免新舊紀錄並行','should'],
+['FR-24','Agoda／Booking.com 平台串接','需經業主授權，接通路管理系統或平台官方 API 自動帶入訂單、同步房量，避免平台與現場重複賣房','should']
 ]},
-{title:'報表、通知與權限', code:'REPORTS & ACCESS', items:[
-['FR-20','營運報表','住房率、營收、平均房價、訂單來源統計','should'],
-['FR-21','資料匯出','訂單與收款明細匯出 CSV，供會計對帳','should'],
-['FR-22','通知提醒','明日入住、待清未完成等提醒（站內／Email／LINE）','should'],
-['FR-23','角色權限','老闆／櫃檯／房務三種角色，個資與金額分級可見','must'],
-['FR-24','操作紀錄','誰建單、改價、取消全程留痕可查','must'],
-['FR-25','每日自動備份','訂單資料每日備份並可還原','must']
-]},
-{title:'第二期擴充（先確認意願）', code:'PHASE 2', items:[
-['FR-26','官網線上訂房','客人在 O2 官網直接查空房與下訂','later'],
-['FR-27','線上金流','信用卡、LINE Pay 等線上付款與訂金收取','later'],
-['FR-28','OTA 房況串接','Booking.com、Agoda 等平台房況自動同步','later'],
-['FR-29','LINE 官方帳號整合','客人以 LINE 查詢訂單、入住提醒推播','later'],
-['FR-30','電子發票串接','退房開立電子發票並寄送客人','later']
+{title:'正式版評估與本期不包含', code:'EVALUATE / LATER', items:[
+['FR-25','營運報表','住房率、營收、訂單來源統計，依業主確認結果評估是否納入正式版','could'],
+['FR-26','提醒通知','明日入住、待整理未完成等提醒，依業主確認結果評估是否納入正式版','could'],
+['FR-27','依日期自動判定淡旺季','目前訂房時人工選淡季／旺季；正式版評估依日期自動判定，避免選錯季節帶錯價','could'],
+['FR-28','官網線上訂房與線上金流','客人在官網直接訂房、信用卡／LINE Pay 等付款，本期不包含，後續評估','later'],
+['FR-29','電子發票、門鎖／房卡、會計串接','本期不包含，後續評估','later']
 ]}
 ];
 var REQ_QUESTIONS = [
-['訂金規則','例如：訂金收總額三成，三天內未到帳取消'],
-['取消與退款政策','例如：入住前 7 天全額退、3 天退五成'],
-['連假與旺季定義','哪些日期算連假／旺季，價格如何調整'],
-['包棟規則','24／30 人方案的訂金、尾款與使用範圍'],
-['入住／退房時間','例如：15:00 入住、11:00 退房，延遲如何收費'],
-['通知管道偏好','站內提醒、Email 或 LINE，哪種最方便'],
-['部署偏好','雲端主機或會館自有主機，是否有既有網域'],
-['現有資料匯入','目前訂單紀錄的形式與筆數，是否需要匯入']
+['旺季房價','7 間房與包棟 24／30 人的旺季價（目前暫同淡季，請填實際價格）'],
+['旺季日期範圍','旺季如何定義，是否要系統依日期自動判定淡旺季'],
+['活動價格','跳島、北海／南海、機車租賃、烤肉食材的淡季／旺季價、計價單位與說明'],
+['訂金與取消規則','訂金收幾成、多久未匯款取消、取消退款政策'],
+['平台串接路線','通路管理系統或官方 API；Agoda／Booking.com 授權由業主在平台後台提供'],
+['正式版部署與帳號','雲端或自有主機；誰是管理員，櫃檯與房務帳號如何分配'],
+['確認單格式','列印預覽欄位與簽名欄是否符合現場習慣，是否加會館章或條款文字'],
+['既有未來訂單匯入','目前訂單紀錄的形式與筆數，正式版是否需要匯入'],
+['未來擴充','新增房間的房號與房型；是否需要營運報表與提醒通知']
 ];
-var PILL = {must:'<span class="pill must">必備</span>',should:'<span class="pill should">重要</span>',could:'<span class="pill could">加分</span>',later:'<span class="pill later">第二期</span>'};
-var PILL_TEXT = {must:'必備',should:'重要',could:'加分',later:'第二期'};
+var PILL = {must:'<span class="pill must">試作完成</span>',should:'<span class="pill should">正式版</span>',could:'<span class="pill could">正式版評估</span>',later:'<span class="pill later">本期不包含</span>'};
+var PILL_TEXT = {must:'試作完成',should:'正式版',could:'正式版評估',later:'本期不包含'};
 
 var reqGroupsEl = document.getElementById('req-groups');
 var reqSelects = [];
@@ -2104,10 +2197,10 @@ lines.push('## 功能需求確認');
 var currentGroup = '';
 reqSelects.forEach(function(r){
 if (r.group !== currentGroup){ currentGroup = r.group; lines.push(''); lines.push('### ' + currentGroup); }
-lines.push('- [' + (r.select.value || '未確認') + '] ' + r.id + ' ' + r.title + '（建議優先級：' + r.priority + '）');
+lines.push('- [' + (r.select.value || '未確認') + '] ' + r.id + ' ' + r.title + '（狀態：' + r.priority + '）');
 });
 lines.push('');
-lines.push('## 待確認問題');
+lines.push('## 待業主確認事項');
 reqAnswerInputs.forEach(function(a){
 lines.push('- ' + a.question + '：' + (a.input.value.trim() || '（未填）'));
 });
@@ -2180,16 +2273,23 @@ var admRooms = [
 {id:'r7', code:'ROOM VII', name:'豪華海景四人房', cap:4, price:4480, pricePeak:4480, status:'occupied'},
 {id:'r8', code:'ROOM VIII', name:'星空海景六人房', cap:6, price:8680, pricePeak:8680, status:'reserved'}
 ];
+/* 包棟方案：24 人不含星空房（ROOM VIII），30 人含全部房間；價格沿用會館頁售價，旺季先同價，皆可在房況總覽改 */
+var admWholePlans = [
+{id:'whole24', name:'包棟 24 人（不含星空房）', cap:24, price:25000, pricePeak:25000, excludeRoomId:'r8'},
+{id:'whole30', name:'包棟 30 人（含星空房）', cap:30, price:33000, pricePeak:33000, excludeRoomId:''}
+];
 var admSeq = 100;
 function admBooking(roomId, ci, co, name, guests, source, payStatus, paid, itin){
 var room = admRooms.filter(function(r){ return r.id === roomId; })[0];
-return {id:'b' + (++admSeq), roomId:roomId, checkin:ci, checkout:co, name:name,
+return {id:'b' + (++admSeq), type:'room', roomId:roomId, roomIds:[roomId], checkin:ci, checkout:co, name:name,
 phone:'0900-000-00' + (admSeq % 10), address:'', guests:guests, source:source,
 rate:room ? room.price : 0, payStatus:payStatus, paid:paid, note:'示範訂單', itin:itin || []};
 }
 var admBookings = [
 admBooking('r1', off(-1), off(1), '示範客人 A', 4, '電話', 'full', 0, [{name:'跳島行程（示範）', price:1200, people:4}]),
 admBooking('r2', off(-2), off(0), '示範客人 B', 6, 'LINE', 'full', 0, []),
+/* 換客日示範：ROOM II 今天上午 B 退房、晚上 J 入住，時程表格子上下分兩半顯示 */
+admBooking('r2', off(0), off(2), '示範客人 J', 6, 'Booking.com', 'part', 5000, []),
 admBooking('r3', off(-1), off(0), '示範客人 C', 4, 'Agoda', 'full', 0, []),
 admBooking('r6', off(-2), off(0), '示範客人 D', 4, 'Booking.com', 'full', 0, []),
 admBooking('r7', off(0), off(2), '示範客人 E', 4, '電話', 'part', 3000, [{name:'北海／南海行程（示範）', price:900, people:4}]),
@@ -2197,6 +2297,10 @@ admBooking('r8', off(0), off(1), '示範客人 F', 6, 'Agoda', 'none', 0, [{name
 admBooking('r5', off(2), off(4), '示範客人 G', 2, 'LINE', 'part', 2000, []),
 admBooking('r1', off(3), off(5), '示範客人 H', 4, '電話', 'none', 0, [])
 ];
+/* 示範包棟訂單：未來整棟鎖房，時程表以紫色顯示，散客不能重疊訂被鎖定的房間 */
+admBookings.push({id:'b' + (++admSeq), type:'whole30', roomId:'', roomIds:wholeRoomIds('whole30'),
+checkin:off(6), checkout:off(8), name:'示範客人 I（包棟）', phone:'0900-000-009', address:'', guests:30,
+source:'電話', rate:33000, payStatus:'part', paid:10000, note:'示範包棟訂單', itin:[]});
 function bookingTotal(b){
 var itin = (b.itin || []).reduce(function(s, i){ return s + (Number(i.price) || 0) * (Number(i.people) || 0); }, 0);
 return {nights:Math.max(0, nightsBetween(b.checkin, b.checkout)), roomFee:Math.max(0, nightsBetween(b.checkin, b.checkout)) * (Number(b.rate) || 0), itin:itin};
@@ -2214,16 +2318,39 @@ var admActPendingDelete = '';
 
 var admQueryDate = todayIso();
 function roomById(id){ return admRooms.filter(function(r){ return r.id === id; })[0]; }
+function planById(id){ return admWholePlans.filter(function(p){ return p.id === id; })[0]; }
+function isWholeType(type){ return type === 'whole24' || type === 'whole30'; }
+function wholeRoomIds(planId){
+var plan = planById(planId);
+return admRooms.filter(function(r){ return !plan || r.id !== plan.excludeRoomId; }).map(function(r){ return r.id; });
+}
+function bookingRoomIds(b){
+if (b.roomIds && b.roomIds.length) return b.roomIds;
+return b.roomId ? [b.roomId] : [];
+}
+function bookingTitle(b){
+if (isWholeType(b.type)){ var plan = planById(b.type); return plan ? plan.name : '包棟'; }
+var room = roomById(b.roomId);
+return room ? room.code + ' ' + room.name : '';
+}
+function bookingRoomsLabel(b){
+return bookingRoomIds(b).map(function(id){ var r = roomById(id); return r ? r.code : id; }).join('、');
+}
 function bookingOnNight(roomId, iso){
-return admBookings.filter(function(b){ return b.roomId === roomId && b.checkin <= iso && iso < b.checkout; })[0] || null;
+return admBookings.filter(function(b){ return bookingRoomIds(b).indexOf(roomId) >= 0 && b.checkin <= iso && iso < b.checkout; })[0] || null;
 }
 function bookingCheckoutOn(roomId, iso){
-return admBookings.filter(function(b){ return b.roomId === roomId && b.checkout === iso; })[0] || null;
+return admBookings.filter(function(b){ return bookingRoomIds(b).indexOf(roomId) >= 0 && b.checkout === iso; })[0] || null;
 }
-function hasConflict(roomId, ci, co, excludeId){
-return admBookings.some(function(b){
-return b.roomId === roomId && b.id !== excludeId && ci < b.checkout && b.checkin < co;
-});
+/* 包棟與散客互斥：任一被鎖定房間重疊即衝突，回傳衝突訂單與房間 */
+function findConflict(roomIds, ci, co, excludeId){
+for (var i = 0; i < admBookings.length; i++){
+var b = admBookings[i];
+if (b.id === excludeId || !(ci < b.checkout && b.checkin < co)) continue;
+var hit = bookingRoomIds(b).filter(function(id){ return roomIds.indexOf(id) >= 0; })[0];
+if (hit) return {booking:b, roomId:hit};
+}
+return null;
 }
 
 function renderKpis(){
@@ -2238,17 +2365,33 @@ admEl('adm-kpis').innerHTML =
 '<div class="adm-kpi check"><span>整理完畢待檢查</span><b>' + count('inspect') + '</b><small>檢查通過才可入住</small></div>';
 }
 
+/* 統計下方七個並排房號框：顏色就是狀態，今天被包棟鎖定的房間顯示紫色「包棟」 */
+function renderRoomStrip(){
+var t = todayIso();
+var short = {available:'可入住', reserved:'待入住', occupied:'入住中', checkout:'待整理', cleaning:'整理中', inspect:'待檢查', maintenance:'維修'};
+admEl('adm-room-strip').innerHTML = admRooms.map(function(room){
+var cur = bookingOnNight(room.id, t);
+var whole = !!(cur && isWholeType(cur.type));
+var cls = whole ? 'whole' : room.status;
+var label = whole ? '包棟' : short[room.status];
+var full = whole ? '包棟' : ADM_STATUS[room.status];
+return '<div class="adm-strip-box strip-' + cls + '" role="img" aria-label="' + esc(room.code + ' ' + room.name + '：' + full) + '" title="' + esc(room.code + ' ' + room.name + '：' + full) + '">' +
+'<span class="rm">ROOM</span><span class="no">' + esc(room.code.replace('ROOM ', '')) + '</span><span class="st">' + label + '</span></div>';
+}).join('');
+}
+
 function renderRooms(){
 var t = todayIso();
 admEl('adm-room-grid').innerHTML = admRooms.map(function(room){
 var cur = bookingOnNight(room.id, t);
 var out = bookingCheckoutOn(room.id, t);
-var next = admBookings.filter(function(b){ return b.roomId === room.id && b.checkin > t; })
+var next = admBookings.filter(function(b){ return bookingRoomIds(b).indexOf(room.id) >= 0 && b.checkin > t; })
 .sort(function(a, b){ return a.checkin < b.checkin ? -1 : 1; })[0];
 var guestHtml;
-if (cur) guestHtml = '<div class="guest">' + esc(cur.name) + ' · ' + cur.guests + ' 人<span>' + dateLabel(cur.checkin) + ' 入住 → ' + dateLabel(cur.checkout) + ' 退房 · ' + esc(ADM_PAY[cur.payStatus]) + '</span></div>';
+if (cur && out && cur.checkin === t) guestHtml = '<div class="guest"><strong>換客日</strong>：上午 ' + esc(out.name) + ' 退房 → 晚上 ' + (isWholeType(cur.type) ? '<strong style="color:#6d4fc2">包棟</strong> · ' : '') + esc(cur.name) + ' 入住<span>新客人 ' + cur.guests + ' 人 · ' + dateLabel(cur.checkout) + ' 退房 · ' + esc(ADM_PAY[cur.payStatus]) + '，中間請完成整理檢查</span></div>';
+else if (cur) guestHtml = '<div class="guest">' + (isWholeType(cur.type) ? '<strong style="color:#6d4fc2">包棟</strong> · ' : '') + esc(cur.name) + ' · ' + cur.guests + ' 人<span>' + dateLabel(cur.checkin) + ' 入住 → ' + dateLabel(cur.checkout) + ' 退房 · ' + esc(ADM_PAY[cur.payStatus]) + '</span></div>';
 else if (out) guestHtml = '<div class="guest">' + esc(out.name) + ' 今日退房<span>' + out.guests + ' 人 · ' + esc(out.source) + '</span></div>';
-else if (next) guestHtml = '<div class="guest">下一組：' + esc(next.name) + '<span>' + dateLabel(next.checkin) + ' 入住 · ' + next.guests + ' 人</span></div>';
+else if (next) guestHtml = '<div class="guest">下一組：' + (isWholeType(next.type) ? '<strong style="color:#6d4fc2">包棟</strong> · ' : '') + esc(next.name) + '<span>' + dateLabel(next.checkin) + ' 入住 · ' + next.guests + ' 人</span></div>';
 else guestHtml = '<div class="guest">目前無訂單<span>可接新訂房</span></div>';
 var options = Object.keys(ADM_STATUS).map(function(k){
 return '<option value="' + k + '"' + (room.status === k ? ' selected' : '') + '>' + ADM_STATUS[k] + '</option>';
@@ -2295,6 +2438,55 @@ renderRoomSelect(); renderDay(); syncRateFromRoom(); updateCalc();
 });
 }
 
+function renderWholePlans(){
+admEl('adm-whole-grid').innerHTML = admWholePlans.map(function(plan){
+var ids = wholeRoomIds(plan.id);
+var codes = ids.map(function(id){ return roomById(id).code.replace('ROOM ', ''); }).join('、');
+var desc = plan.id === 'whole24'
+? '鎖定 ' + ids.length + ' 間房（' + codes + '），星空房 VIII 不含在內、仍可單獨訂給散客。最多住 ' + plan.cap + ' 人。'
+: '鎖定全部 ' + ids.length + ' 間房（' + codes + '），含星空房與庭園烤肉區。最多住 ' + plan.cap + ' 人。';
+return '<article class="adm-whole-card">' +
+'<span class="code">WHOLE HOUSE · ' + plan.cap + ' 人</span>' +
+'<h3>' + esc(plan.name) + '</h3>' +
+'<p>' + esc(desc) + '包棟期間被鎖定的房間不能再接散客，系統會自動擋下重疊訂單。</p>' +
+'<div class="adm-price-edit">' +
+'<div><label>淡季包棟費／晚</label><input type="number" min="0" step="10" value="' + plan.price + '" data-whole-price="' + plan.id + '" aria-label="' + esc(plan.name) + ' 淡季包棟費" /></div>' +
+'<div><label>旺季包棟費／晚</label><input type="number" min="0" step="10" value="' + plan.pricePeak + '" data-whole-price-peak="' + plan.id + '" aria-label="' + esc(plan.name) + ' 旺季包棟費" /></div>' +
+'<p class="full">價格可直接改，改完按 Enter 或點其他地方即生效，新訂房自動帶入。</p></div>' +
+'<button class="adm-btn" type="button" data-book-whole="' + plan.id + '">用這個包棟方案訂房 →</button>' +
+'</article>';
+}).join('');
+admWholePlans.forEach(function(plan){
+var el = admEl('adm-type-' + plan.id + '-price');
+if (el) el.textContent = (plan.id === 'whole24' ? '不含星空房' : '含星空房共 ' + wholeRoomIds(plan.id).length + ' 間') +
+' · 淡季 ' + fmt(plan.price) + '／旺季 ' + fmt(plan.pricePeak) + ' 每晚';
+});
+var grid = admEl('adm-whole-grid');
+grid.querySelectorAll('[data-book-whole]').forEach(function(btn){
+btn.addEventListener('click', function(){
+var plan = planById(btn.getAttribute('data-book-whole'));
+resetForm();
+setBookingType(plan.id);
+showAdmView('booking');
+setFormMsg('已選「' + plan.name + '」，填客人姓名、電話與日期即可，包棟費已自動帶入。');
+admEl('adm-b-name').focus();
+});
+});
+grid.querySelectorAll('[data-whole-price]').forEach(function(inp){
+inp.addEventListener('change', function(){
+planById(inp.getAttribute('data-whole-price')).price = Number(inp.value) || 0;
+renderWholePlans(); syncRateFromRoom(); updateCalc();
+});
+});
+grid.querySelectorAll('[data-whole-price-peak]').forEach(function(inp){
+inp.addEventListener('change', function(){
+planById(inp.getAttribute('data-whole-price-peak')).pricePeak = Number(inp.value) || 0;
+renderWholePlans(); syncRateFromRoom(); updateCalc();
+});
+});
+}
+
+function shortGuestName(b){ return b.name.replace('示範客人 ', '').replace('（包棟）', ''); }
 function renderTimeline(){
 var days = [];
 for (var i = 0; i < 7; i++) days.push(addDays(admQueryDate, i));
@@ -2304,9 +2496,18 @@ return '<div class="' + (d === todayIso() ? 'today' : '') + '">' + dateLabel(d) 
 html += admRooms.map(function(room){
 var cells = days.map(function(d){
 var b = bookingOnNight(room.id, d);
-var out = !b && bookingCheckoutOn(room.id, d);
-var cls = 'adm-tl-cell' + (b ? ' booked' : out ? ' checkout-day' : '') + (d === todayIso() ? ' today' : '');
-var label = b ? esc(b.name.replace('示範客人 ', '')) + '<br>' + (b.checkin === d ? '入住' : '住宿') : out ? '退房' : '空房';
+var out = bookingCheckoutOn(room.id, d);
+var whole = b && isWholeType(b.type);
+var todayCls = d === todayIso() ? ' today' : '';
+/* 換客日：當日有人退房、晚上又有新客人入住，格子上下分兩半，上退房、下入住，各自可點開訂單 */
+if (b && out){
+return '<div class="adm-tl-cell turnover' + todayCls + '" role="group" aria-label="' + esc(room.name) + ' ' + dateLabel(d) + ' 換客日：上午 ' + esc(out.name) + ' 退房，晚上 ' + esc(b.name) + ' 入住">' +
+'<button type="button" class="tl-half tl-out" data-tl-room="' + room.id + '" data-tl-date="' + d + '" data-tl-booking="' + out.id + '" aria-label="查看退房訂單：' + esc(out.name) + '"><b>' + esc(shortGuestName(out)) + '</b><span>' + (isWholeType(out.type) ? '包棟退房' : '退房') + '</span></button>' +
+'<button type="button" class="tl-half tl-in' + (whole ? ' whole' : '') + '" data-tl-room="' + room.id + '" data-tl-date="' + d + '" data-tl-booking="' + b.id + '" aria-label="查看入住訂單：' + esc(b.name) + '"><b>' + esc(shortGuestName(b)) + '</b><span>' + (whole ? '包棟入住' : '入住') + '</span></button>' +
+'</div>';
+}
+var cls = 'adm-tl-cell' + (b ? ' booked' + (whole ? ' whole' : '') : out ? ' checkout-day' : '') + todayCls;
+var label = b ? esc(shortGuestName(b)) + '<br>' + (whole ? '包棟' : (b.checkin === d ? '入住' : '住宿')) : out ? '退房' : '空房';
 return '<button type="button" class="' + cls + '" data-tl-room="' + room.id + '" data-tl-date="' + d + '" aria-label="' + esc(room.name) + ' ' + dateLabel(d) + ' ' + (b ? esc(b.name) : out ? '退房日' : '空房') + '">' + label + '</button>';
 }).join('');
 return '<div class="adm-tl-room"><div class="rlabel">' + esc(room.code) + ' · ' + esc(room.name) + '<span>目前：' + ADM_STATUS[room.status] + '</span></div><div class="adm-tl-row">' + cells + '</div></div>';
@@ -2317,7 +2518,10 @@ cell.addEventListener('click', function(){
 var d = cell.getAttribute('data-tl-date');
 var roomId = cell.getAttribute('data-tl-room');
 setQueryDate(d);
-var existing = bookingOnNight(roomId, d);
+var pickedId = cell.getAttribute('data-tl-booking');
+var existing = pickedId
+? admBookings.filter(function(bk){ return bk.id === pickedId; })[0]
+: bookingOnNight(roomId, d);
 if (existing){ loadBooking(existing); }
 else {
 resetForm();
@@ -2340,9 +2544,14 @@ admEl('adm-day-list').innerHTML = admRooms.map(function(room){
 var b = bookingOnNight(room.id, d);
 var out = bookingCheckoutOn(room.id, d);
 var state, detail, action;
-if (b){
-state = b.checkin === d ? '當日入住' : '住宿中';
-detail = esc(b.name) + ' · ' + b.guests + ' 人 · ' + esc(b.phone) + ' · ' + dateLabel(b.checkin) + ' → ' + dateLabel(b.checkout);
+if (b && out){
+state = '換客日：上午退房 → 晚上入住';
+detail = '上午 ' + esc(out.name) + ' · ' + out.guests + ' 人退房；晚上 ' + esc(b.name) + (isWholeType(b.type) ? '（' + esc(bookingTitle(b)) + '）' : '') + ' · ' + b.guests + ' 人入住 · ' + esc(b.phone) + '，中間需完成整理檢查';
+action = '<button class="adm-btn ghost small" type="button" data-edit-booking="' + out.id + '">退房單</button>' +
+'<button class="adm-btn ghost small" type="button" data-edit-booking="' + b.id + '">入住單</button>';
+} else if (b){
+state = (isWholeType(b.type) ? '包棟 · ' : '') + (b.checkin === d ? '當日入住' : '住宿中');
+detail = esc(b.name) + (isWholeType(b.type) ? '（' + esc(bookingTitle(b)) + '）' : '') + ' · ' + b.guests + ' 人 · ' + esc(b.phone) + ' · ' + dateLabel(b.checkin) + ' → ' + dateLabel(b.checkout);
 action = '<button class="adm-btn ghost small" type="button" data-edit-booking="' + b.id + '">編輯訂單</button>';
 } else if (out){
 state = '當日退房';
@@ -2375,10 +2584,9 @@ function renderOrders(){
 var list = filteredBookings();
 admEl('adm-export-count').textContent = '目前條件共 ' + list.length + ' 筆訂單，按上方大按鈕下載。';
 admEl('adm-order-list').innerHTML = list.length ? list.map(function(b){
-var room = roomById(b.roomId);
 var t = bookingTotal(b);
 var total = t.roomFee + t.itin;
-return '<div class="adm-list-row"><div class="grow"><b>' + esc(b.name) + ' · ' + esc(room ? room.code + ' ' + room.name : '') + '</b>' +
+return '<div class="adm-list-row"><div class="grow"><b>' + esc(b.name) + ' · ' + esc(bookingTitle(b)) + '</b>' +
 '<span>' + dateLabel(b.checkin) + ' → ' + dateLabel(b.checkout) + '（' + t.nights + ' 晚）· ' + b.guests + ' 人 · ' + esc(b.source) + ' · 總額 ' + fmt(total) + '</span></div>' +
 '<span class="adm-pay pay-' + b.payStatus + '">' + ADM_PAY[b.payStatus] + '</span>' +
 '<button class="adm-btn ghost small" type="button" data-edit-booking="' + b.id + '">編輯</button>' +
@@ -2422,7 +2630,7 @@ return '<option value="' + r.id + '">' + esc(r.code) + ' · ' + esc(r.name) + '�
 }).join('');
 if (keep && roomById(keep)) sel.value = keep;
 }
-function renderAll(){ renderKpis(); renderRooms(); renderTimeline(); renderDay(); renderOrders(); renderActivities(); renderActivityPresets(); }
+function renderAll(){ renderKpis(); renderRoomStrip(); renderWholePlans(); renderRooms(); renderTimeline(); renderDay(); renderOrders(); renderActivities(); renderActivityPresets(); }
 
 
 /* ---------- 活動資料管理：增刪改查 ---------- */
@@ -2585,15 +2793,50 @@ setActMsg('');
 
 /* 訂房表單 */
 function syncRateFromRoom(){
+var type = admEl('adm-b-type').value;
+var season = admEl('adm-b-season').value;
+var guests = admEl('adm-b-guests');
+if (isWholeType(type)){
+var plan = planById(type);
+if (!plan) return;
+if (season === 'peak') admEl('adm-b-rate').value = plan.pricePeak;
+else if (season === 'off') admEl('adm-b-rate').value = plan.price;
+if (Number(guests.value) > plan.cap) guests.value = plan.cap;
+return;
+}
 var room = roomById(admEl('adm-b-room').value);
 if (!room) return;
-var season = admEl('adm-b-season').value;
 if (season === 'peak') admEl('adm-b-rate').value = room.pricePeak;
 else if (season === 'off') admEl('adm-b-rate').value = room.price;
 /* custom：保留手動輸入的金額 */
-var guests = admEl('adm-b-guests');
 if (Number(guests.value) > room.cap) guests.value = room.cap;
 }
+function setBookingType(type, opts){
+opts = opts || {};
+admEl('adm-b-type').value = type;
+document.querySelectorAll('[data-booking-type]').forEach(function(btn){
+btn.setAttribute('aria-pressed', btn.getAttribute('data-booking-type') === type ? 'true' : 'false');
+});
+var whole = isWholeType(type);
+admEl('adm-b-room-wrap').hidden = whole;
+admEl('adm-b-whole-wrap').hidden = !whole;
+admEl('adm-b-rate-label').textContent = whole ? '本筆包棟費／晚（NT$）' : '本筆房費／晚（NT$）';
+if (whole){
+var plan = planById(type);
+var ids = wholeRoomIds(type);
+admEl('adm-b-whole-info').innerHTML = '<strong>' + esc(plan.name) + '</strong>：將鎖定 ' + ids.length + ' 間房（' +
+esc(bookingRoomsLabel({roomIds:ids})) + '），最多住 ' + plan.cap + ' 人。' +
+(type === 'whole24' ? '星空房 ROOM VIII 不含在內，仍可單獨訂給散客。' : '含星空房，整棟專屬使用。') +
+'包棟期間被鎖定的房間不能再接散客，日期重疊時系統會擋下並提示。';
+if (!opts.keepGuests) admEl('adm-b-guests').value = plan.cap;
+} else if (!opts.keepGuests){
+var room = roomById(admEl('adm-b-room').value);
+if (room && Number(guestsValue()) > room.cap) admEl('adm-b-guests').value = room.cap;
+}
+if (!opts.keepRate) syncRateFromRoom();
+updateCalc();
+}
+function guestsValue(){ return admEl('adm-b-guests').value; }
 function addItinRow(item){
 item = item || {name:'', price:0, people:Number(admEl('adm-b-guests').value) || 1, unit:'人'};
 var row = document.createElement('div');
@@ -2621,9 +2864,12 @@ var price = Number(row.querySelector('.itin-price').value) || 0;
 var people = Number(row.querySelector('.itin-people').value) || 0;
 if (name || price > 0) itin.push({name:name || '行程項目', price:price, people:people, unit:row.dataset.unit || '人', activityId:row.dataset.activityId || ''});
 });
+var type = admEl('adm-b-type').value;
 return {
 id:admEl('adm-b-id').value || '',
-roomId:admEl('adm-b-room').value,
+type:type,
+roomId:isWholeType(type) ? '' : admEl('adm-b-room').value,
+roomIds:isWholeType(type) ? wholeRoomIds(type) : [admEl('adm-b-room').value],
 checkin:admEl('adm-b-checkin').value,
 checkout:admEl('adm-b-checkout').value,
 name:admEl('adm-b-name').value.trim(),
@@ -2647,7 +2893,7 @@ var p = Number(row.querySelector('.itin-price').value) || 0;
 var n = Number(row.querySelector('.itin-people').value) || 0;
 row.querySelector('.itin-subtotal').textContent = fmt(p * n);
 });
-admEl('adm-calc-room-label').textContent = '房費 ' + fmt(b.rate) + ' × ' + t.nights + ' 晚';
+admEl('adm-calc-room-label').textContent = (isWholeType(b.type) ? '包棟費 ' : '房費 ') + fmt(b.rate) + ' × ' + t.nights + ' 晚';
 admEl('adm-calc-room').textContent = fmt(t.roomFee);
 admEl('adm-calc-itin').textContent = fmt(t.itin);
 admEl('adm-calc-total').textContent = fmt(total);
@@ -2665,16 +2911,31 @@ if (!b.checkin || !b.checkout) return '請填入住與退房日期。';
 if (nightsBetween(b.checkin, b.checkout) < 1) return '退房日期必須晚於入住日期（至少 1 晚）。';
 if (!b.name) return '請填客人姓名。';
 if (!b.phone) return '請填客人電話。';
+if (b.guests < 1) return '入住人數至少 1 人。';
+if (isWholeType(b.type)){
+var plan = planById(b.type);
+if (!plan) return '請選擇包棟方案。';
+if (b.guests > plan.cap) return plan.name + ' 最多住 ' + plan.cap + ' 人，請減少人數或改選包棟 30 人方案。';
+} else {
 var room = roomById(b.roomId);
 if (!room) return '請選擇房間。';
-if (b.guests < 1) return '入住人數至少 1 人。';
-if (b.guests > room.cap) return room.name + ' 最多住 ' + room.cap + ' 人，請改房間或分房訂購（加床請先與業主確認後調整人數上限）。';
-if (hasConflict(b.roomId, b.checkin, b.checkout, b.id)) return '撞房：' + room.name + ' 在這段日期已有訂單，請改日期或房間。';
+if (b.guests > room.cap) return room.name + ' 最多住 ' + room.cap + ' 人，請改房間、改選包棟，或分房訂購（加床請先與業主確認後調整人數上限）。';
+}
+var conflict = findConflict(bookingRoomIds(b), b.checkin, b.checkout, b.id);
+if (conflict){
+var cRoom = roomById(conflict.roomId);
+var cName = cRoom ? cRoom.code + ' ' + cRoom.name : '該房間';
+var cDates = dateLabel(conflict.booking.checkin) + ' → ' + dateLabel(conflict.booking.checkout);
+if (isWholeType(b.type)) return '包棟衝突：' + cName + ' 在這段日期已有「' + conflict.booking.name + '」的訂單（' + cDates + '），' + (isWholeType(conflict.booking.type) ? '兩筆包棟不能重疊' : '包棟不能與散客重疊') + '，請改包棟日期。';
+if (isWholeType(conflict.booking.type)) return '撞房：' + cName + ' 在這段日期已被「' + conflict.booking.name + '」' + bookingTitle(conflict.booking) + '（' + cDates + '），不能再單獨訂，請改日期或房間。';
+return '撞房：' + cName + ' 在這段日期已有訂單，請改日期或房間。';
+}
 return '';
 }
 function loadBooking(b){
 admEl('adm-b-id').value = b.id;
-admEl('adm-b-room').value = b.roomId;
+if (!isWholeType(b.type)) admEl('adm-b-room').value = b.roomId;
+setBookingType(b.type || 'room', {keepGuests:true, keepRate:true});
 admEl('adm-b-checkin').value = b.checkin;
 admEl('adm-b-checkout').value = b.checkout;
 admEl('adm-b-name').value = b.name;
@@ -2706,14 +2967,14 @@ admEl('adm-itin-rows').innerHTML = '';
 admEl('adm-form-h').textContent = '新增訂房';
 admEl('adm-save-btn').textContent = '儲存訂房';
 admEl('adm-delete-btn').hidden = true;
-syncRateFromRoom();
+setBookingType('room', {keepGuests:true});
 setFormMsg('');
 updateCalc();
 }
 
 /* 列印預覽 */
 function buildSheetHtml(b){
-var room = roomById(b.roomId);
+var whole = isWholeType(b.type);
 var t = bookingTotal(b);
 var total = t.roomFee + t.itin;
 var itinRows = b.itin.length ? b.itin.map(function(i){
@@ -2728,14 +2989,15 @@ return '<div class="ps-head"><div><div class="ps-brand">O<sup>2</sup> 精品會�
 '<div><span>地址</span><b>' + esc(b.address || '（未填）') + '</b></div>' +
 '<div><span>訂房來源</span><b>' + esc(b.source) + '</b></div></div>' +
 '<h3>住宿內容</h3><div class="ps-grid">' +
-'<div><span>房間</span><b>' + esc(room ? room.code + ' · ' + room.name : '') + '</b></div>' +
+'<div><span>訂房類型</span><b>' + (whole ? esc(bookingTitle(b)) : '單間訂房') + '</b></div>' +
+'<div><span>' + (whole ? '包含房間' : '房間') + '</span><b>' + (whole ? esc(bookingRoomsLabel(b)) + '（共 ' + bookingRoomIds(b).length + ' 間）' : esc(bookingTitle(b))) + '</b></div>' +
 '<div><span>入住人數</span><b>' + b.guests + ' 人</b></div>' +
 '<div><span>入住日期</span><b>' + fullDateLabel(b.checkin) + '</b></div>' +
 '<div><span>退房日期</span><b>' + fullDateLabel(b.checkout) + '（共 ' + t.nights + ' 晚）</b></div>' +
 (b.note ? '<div><span>備註</span><b>' + esc(b.note) + '</b></div>' : '') + '</div>' +
 '<h3>活動行程項目</h3><table class="ps-table"><thead><tr><th>項目</th><th class="num">單價</th><th class="num">數量</th><th class="num">小計</th></tr></thead><tbody>' + itinRows + '</tbody></table>' +
 '<div class="ps-totals">' +
-'<div class="row"><span>房費 ' + fmt(b.rate) + ' × ' + t.nights + ' 晚</span><b>' + fmt(t.roomFee) + '</b></div>' +
+'<div class="row"><span>' + (whole ? '包棟費 ' : '房費 ') + fmt(b.rate) + ' × ' + t.nights + ' 晚</span><b>' + fmt(t.roomFee) + '</b></div>' +
 '<div class="row"><span>行程小計</span><b>' + fmt(t.itin) + '</b></div>' +
 '<div class="row grand"><span>總金額</span><b>' + fmt(total) + '</b></div>' +
 '<div class="row"><span>匯款狀態</span><b>' + ADM_PAY[b.payStatus] + '</b></div>' +
@@ -2794,6 +3056,14 @@ admEl('adm-next-day').addEventListener('click', function(){ setQueryDate(addDays
 admEl('adm-today').addEventListener('click', function(){ setQueryDate(todayIso()); });
 
 admEl('adm-b-room').addEventListener('change', function(){ syncRateFromRoom(); updateCalc(); });
+document.querySelectorAll('[data-booking-type]').forEach(function(btn){
+btn.addEventListener('click', function(){
+var type = btn.getAttribute('data-booking-type');
+setBookingType(type);
+if (isWholeType(type)) setFormMsg('已選「' + planById(type).name + '」，包棟費與人數上限已自動帶入；日期與既有訂單重疊時會提示衝突。');
+else setFormMsg('已切換為單間訂房，請選房間。');
+});
+});
 admEl('adm-b-season').addEventListener('change', function(){ syncRateFromRoom(); renderActivityPresets(); updateCalc(); });
 admEl('adm-b-rate').addEventListener('input', function(){ admEl('adm-b-season').value = 'custom'; });
 admEl('adm-b-guests').addEventListener('input', function(){
@@ -2878,11 +3148,10 @@ e.preventDefault();
 var b = collectForm();
 var err = validateBooking(b);
 if (err){ setFormMsg(err, true); return; }
-var room = roomById(b.roomId);
 if (b.id){
 var idx = admBookings.findIndex(function(x){ return x.id === b.id; });
 if (idx >= 0) admBookings[idx] = b;
-setFormMsg('已儲存修改：' + b.name + ' · ' + room.name + '，總額 ' + fmt(bookingTotal(b).roomFee + bookingTotal(b).itin) + '。可按「列印預覽」產生確認單。');
+setFormMsg('已儲存修改：' + b.name + ' · ' + bookingTitle(b) + '，總額 ' + fmt(bookingTotal(b).roomFee + bookingTotal(b).itin) + '。可按「列印預覽」產生確認單。');
 } else {
 b.id = 'b' + (++admSeq);
 admBookings.push(b);
@@ -2890,10 +3159,15 @@ admEl('adm-b-id').value = b.id;
 admEl('adm-form-h').textContent = '編輯訂房';
 admEl('adm-save-btn').textContent = '儲存修改';
 admEl('adm-delete-btn').hidden = false;
-setFormMsg('訂房已建立：' + b.name + ' · ' + room.name + ' ' + dateLabel(b.checkin) + ' 入住。可按「列印預覽」產生確認單給客人簽名。');
+setFormMsg('訂房已建立：' + b.name + ' · ' + bookingTitle(b) + ' ' + dateLabel(b.checkin) + ' 入住。可按「列印預覽」產生確認單給客人簽名。');
 }
-if (b.checkin <= todayIso() && todayIso() < b.checkout && (room.status === 'available' || room.status === 'reserved')){
+if (b.checkin <= todayIso() && todayIso() < b.checkout){
+bookingRoomIds(b).forEach(function(id){
+var room = roomById(id);
+if (room && (room.status === 'available' || room.status === 'reserved')){
 room.status = b.checkin === todayIso() ? 'reserved' : 'occupied';
+}
+});
 }
 renderAll();
 updateCalc();
@@ -2904,8 +3178,10 @@ var id = admEl('adm-b-id').value;
 var b = admBookings.filter(function(x){ return x.id === id; })[0];
 admBookings = admBookings.filter(function(x){ return x.id !== id; });
 if (b){
-var room = roomById(b.roomId);
+bookingRoomIds(b).forEach(function(id){
+var room = roomById(id);
 if (room && (room.status === 'reserved' || room.status === 'occupied') && !bookingOnNight(room.id, todayIso())) room.status = 'available';
+});
 }
 renderAll();
 resetForm();
@@ -2964,13 +3240,14 @@ var list = filteredBookings();
 var msg = admEl('adm-export-msg');
 if (!list.length){ msg.textContent = '這個條件下沒有訂單可匯出，請換日期範圍。'; msg.className = 'adm-msg err'; return; }
 var cell = function(v){ return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
-var rows = [['訂單編號','客人姓名','電話','地址','房間','入住日期','退房日期','晚數','入住人數','訂房來源','房費／晚','行程明細','行程小計','總金額','匯款狀態','已收金額','待收尾款','備註']];
+var rows = [['訂單編號','客人姓名','電話','地址','訂房類型','房間','入住日期','退房日期','晚數','入住人數','訂房來源','房費／包棟費每晚','行程明細','行程小計','總金額','匯款狀態','已收金額','待收尾款','備註']];
 list.forEach(function(b){
-var room = roomById(b.roomId);
 var t = bookingTotal(b);
 var total = t.roomFee + t.itin;
 var itinText = (b.itin || []).map(function(i){ return i.name + ' ' + i.price + '×' + i.people + (i.unit || '人'); }).join('；');
-rows.push([b.id.toUpperCase(), b.name, b.phone, b.address || '', room ? room.code + ' ' + room.name : '',
+var typeLabel = isWholeType(b.type) ? bookingTitle(b) : '單間訂房';
+var roomLabel = isWholeType(b.type) ? bookingTitle(b) + '（' + bookingRoomsLabel(b) + '）' : bookingTitle(b);
+rows.push([b.id.toUpperCase(), b.name, b.phone, b.address || '', typeLabel, roomLabel,
 b.checkin, b.checkout, t.nights, b.guests, b.source, b.rate, itinText, t.itin, total,
 ADM_PAY[b.payStatus], b.paid, Math.max(0, total - b.paid), b.note || '']);
 });
