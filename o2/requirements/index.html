@@ -58,8 +58,12 @@ nav.links{display:none;gap:4px;margin-left:auto}
 nav.links a{text-decoration:none;color:var(--muted);font-size:.92rem;padding:10px 12px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center}
 nav.links a:hover{color:var(--ink);background:var(--panel-2)}
 @media(min-width:820px){nav.links{display:flex}}
-.nav-cta{margin-left:auto}
-@media(min-width:820px){.nav-cta{margin-left:8px}}
+.nav-o2{margin-left:auto;display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;border-radius:999px;background:#0e7490;color:#fff;text-decoration:none;font-weight:800;font-size:.95rem;white-space:nowrap}
+.nav-o2:hover{background:#0a5d75}
+.nav-o2 sup{font-size:.7em}
+.nav-cta{margin-left:0}
+.btn.ghost.o2-hero-link{color:#0e7490;border-color:#0e7490;font-weight:800}
+@media(prefers-color-scheme:dark){.btn.ghost.o2-hero-link{color:#5ec8e0;border-color:#5ec8e0}}
 .btn{
 display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:10px;
 border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);
@@ -266,14 +270,14 @@ footer a:hover{color:var(--accent)}
 .o2-wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 @media(min-width:760px){.o2-wrap{padding:0 36px}}
 .o2-top{position:sticky;top:0;z-index:60;background:rgba(244,249,250,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--o2-line)}
-.o2-top-in{display:flex;align-items:center;gap:16px;min-height:62px}
+.o2-top-in{display:flex;align-items:center;gap:10px 16px;min-height:62px;flex-wrap:wrap;padding-top:8px;padding-bottom:4px}
 .o2-brand{text-decoration:none;font-weight:900;font-size:1.15rem;letter-spacing:.02em;white-space:nowrap}
 .o2-brand sup{color:var(--o2-sea);font-size:.72em}
 .o2-brand small{display:block;font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:.6rem;letter-spacing:.28em;color:var(--o2-muted)}
-.o2-nav{display:none;gap:2px;margin-left:auto}
-.o2-nav a{text-decoration:none;color:var(--o2-muted);padding:10px 12px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center;font-size:.94rem}
+.o2-nav{display:flex;flex-wrap:wrap;gap:6px;order:3;flex-basis:100%;padding-bottom:8px}
+.o2-nav a{text-decoration:none;color:var(--o2-sea-deep);background:#fff;border:1px solid var(--o2-line);padding:9px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;font-size:.94rem;font-weight:700}
 .o2-nav a:hover{color:var(--o2-ink);background:#e6f1f3}
-@media(min-width:820px){.o2-nav{display:flex}}
+@media(min-width:820px){.o2-top-in{flex-wrap:nowrap;padding-top:0;padding-bottom:0}.o2-nav{order:0;flex-basis:auto;margin-left:auto;padding-bottom:0;gap:2px}.o2-nav a{background:transparent;border-color:transparent;border-radius:8px;color:var(--o2-muted);font-weight:400;padding:10px 12px;min-height:40px}}
 .o2-call{margin-left:auto;display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;border-radius:999px;background:var(--o2-sea-deep);color:#fff!important;text-decoration:none;font-weight:700;font-size:.92rem;white-space:nowrap}
 @media(min-width:820px){.o2-call{margin-left:10px}}
 .o2-hero{display:grid;gap:34px;padding:44px 0 54px;align-items:center}
@@ -577,6 +581,106 @@ color:var(--d-ink);padding:9px 12px;font:inherit;font-size:.94rem;font-weight:70
 .adm-import .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
 .adm-import code{background:#eef5f7;padding:1px 6px;border-radius:5px;font-size:.85em}
 
+
+/* ---------- 房務管理：大字體・大區塊・顏色區分（操作人員友善） ---------- */
+.admin{font-size:19px;line-height:1.6}
+.adm-brand{font-size:1.35rem}
+.adm-brand small{font-size:.66rem}
+.adm-top nav a{min-height:52px;padding:10px 20px;font-size:1.02rem}
+.adm-wrap{max-width:1260px;padding-top:24px}
+.adm-head h1{font-size:clamp(2rem,4.6vw,2.7rem)}
+.adm-head p{font-size:1.12rem}
+.adm-demo{font-size:1.02rem;padding:16px 20px;border-radius:14px}
+.adm-tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 22px}
+@media(min-width:900px){.adm-tabs{grid-template-columns:repeat(4,1fr)}}
+.adm-tab{display:flex;align-items:center;gap:14px;text-align:left;min-height:92px;padding:16px 20px;border-radius:18px;border:3px solid var(--a-line);background:#fff;color:var(--a-ink)}
+.adm-tab .no{flex:none;width:46px;height:46px;border-radius:50%;background:#e6f1f3;color:var(--a-deep);display:grid;place-items:center;font-size:1.35rem;font-weight:900}
+.adm-tab b{display:block;font-size:1.42rem;line-height:1.3}
+.adm-tab span{display:block;color:var(--a-muted);font-size:1rem}
+.adm-tab[aria-selected="true"]{background:var(--a-deep);border-color:var(--a-deep);color:#fff}
+.adm-tab[aria-selected="true"] .no{background:#ffb454;color:#3d2a00}
+.adm-tab[aria-selected="true"] span{color:#b9d6de}
+@media(max-width:899px){.adm-tab{flex-direction:column;align-items:flex-start;gap:10px;min-height:0;padding:18px}.adm-tab b{font-size:1.32rem;white-space:nowrap}.adm-tab span{font-size:.98rem;white-space:nowrap}}
+.adm-card{padding:28px;border-radius:20px;border-width:2px}
+@media(max-width:640px){.adm-card{padding:20px 16px}}
+.adm-card h2{font-size:1.85rem;margin-bottom:8px}
+.adm-card .sub{font-size:1.08rem;margin-bottom:22px}
+.adm-btn{min-height:60px;padding:13px 28px;font-size:1.12rem;border-radius:14px;border-width:2px}
+.adm-btn.small{min-height:54px;padding:10px 20px;font-size:1.02rem}
+.adm-field label{font-size:1.1rem;margin-bottom:8px}
+.adm-field .hint{display:block;color:var(--a-muted);font-size:.94rem;font-weight:400;margin-top:6px}
+.adm-field input,.adm-field select,.adm-field textarea{min-height:64px;font-size:1.18rem;padding:13px 16px;border:2px solid #b9d2da;border-radius:12px}
+.adm-field input[type="date"]{font-size:1.25rem}
+.adm-kpis{grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:900px){.adm-kpis{grid-template-columns:repeat(4,1fr)}}
+.adm-kpi{padding:22px;border-radius:18px;border-width:2px}
+.adm-kpi span{font-size:1.1rem;font-weight:700;color:var(--a-ink)}
+.adm-kpi b{font-size:3rem}
+.adm-kpi small{font-size:.98rem}
+.adm-room-grid{gap:16px}
+@media(min-width:700px){.adm-room-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1120px){.adm-room-grid{grid-template-columns:repeat(3,1fr)}}
+.adm-room{padding:24px;border-radius:18px;border:3px solid var(--a-line);gap:12px;background:#fff}
+.adm-room .code{font-size:1rem;font-weight:700}
+.adm-room h3{font-size:1.45rem}
+.adm-room .meta{font-size:1.05rem}
+.adm-room .guest{font-size:1.1rem;padding:14px 16px;background:rgba(255,255,255,.75);border-radius:12px}
+.adm-room .guest span{font-size:.98rem}
+.adm-status{font-size:1.12rem;padding:7px 20px;color:#fff}
+.st-available{background:#0b7a5c}.st-reserved{background:#0284c7}.st-occupied{background:#0a3d52}
+.st-checkout{background:#b42318}.st-cleaning{background:#b06f00}.st-inspect{background:#6d4fc2}.st-maintenance{background:#546e7a}
+.stcard-available{background:#eaf7f0;border-color:#0b7a5c}
+.stcard-reserved{background:#e6f4fb;border-color:#0284c7}
+.stcard-occupied{background:#e3eef5;border-color:#0a3d52}
+.stcard-checkout{background:#fdecec;border-color:#b42318}
+.stcard-cleaning{background:#fff4d6;border-color:#b06f00}
+.stcard-inspect{background:#f0eafd;border-color:#6d4fc2}
+.stcard-maintenance{background:#eceff1;border-color:#546e7a}
+.adm-room-actions{gap:10px;flex-wrap:wrap}
+.adm-room-actions .adm-btn{flex:1}
+.adm-room-actions select{flex:1;min-width:150px;min-height:60px;font-size:1.08rem;border:2px solid #b9d2da;border-radius:12px;padding:10px 12px}
+.adm-price-edit{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:rgba(255,255,255,.8);border-radius:12px;padding:14px}
+.adm-price-edit label{display:block;font-weight:700;font-size:1rem;margin-bottom:6px}
+.adm-price-edit input{width:100%;min-height:56px;font-size:1.2rem;font-weight:700;border:2px solid #b9d2da;border-radius:10px;padding:10px 12px;color:var(--a-ink);background:#fff}
+.adm-price-edit .full{grid-column:1/-1;color:var(--a-muted);font-size:.94rem;margin:0}
+.adm-add-room summary{font-size:1.15rem;min-height:56px}
+.adm-datebar{display:grid;gap:12px;padding:18px;border-radius:18px;border-width:2px;margin-bottom:20px}
+@media(min-width:820px){.adm-datebar{grid-template-columns:auto 1fr auto auto auto;align-items:end}}
+.adm-datebar .adm-field label{font-size:1.15rem}
+.adm-datebar input[type="date"]{width:100%;min-height:72px;font-size:1.45rem;font-weight:700;text-align:center;border:3px solid var(--a-sea);border-radius:14px;padding:12px;color:var(--a-ink);background:#fff}
+.adm-datebar .adm-btn{min-height:72px;font-size:1.15rem}
+@media(max-width:819px){.adm-datebar{grid-template-columns:1fr 1fr 1fr}.adm-datebar .adm-field{grid-column:1/-1;order:-1}.adm-datebar .adm-btn{min-height:64px;font-size:1.02rem;padding:10px 6px}}
+.adm-legend{font-size:1.05rem;gap:10px 22px;margin-bottom:18px}
+.adm-legend i{width:20px;height:20px;border-radius:5px}
+.adm-tl-head div{font-size:.98rem;font-weight:700;color:var(--a-ink);padding:10px 0}
+.adm-tl-room{margin-bottom:20px}
+.adm-tl-room .rlabel{font-size:1.18rem;margin-bottom:8px}
+.adm-tl-room .rlabel span{font-size:1rem}
+.adm-tl-head,.adm-tl-row{gap:6px}
+.adm-tl-cell{min-height:84px;font-size:1.02rem;border:2px solid #bfe3d2;border-radius:12px;background:#eaf7f0;color:#075f46;font-weight:700;padding:6px 2px}
+.adm-tl-cell.booked{background:#0a3d52;border-color:#0a3d52;color:#fff}
+.adm-tl-cell.checkout-day{background:#f59e0b;border-color:#b06f00;color:#3d2a00}
+.adm-tl-cell.today{box-shadow:inset 0 0 0 4px #b42318}
+@media(max-width:640px){.adm-tl-cell{min-height:74px;font-size:.86rem}.adm-tl-head div{font-size:.82rem}}
+.adm-list{gap:14px}
+.adm-list-row{padding:20px;border-radius:16px;border-width:2px;gap:12px 18px}
+.adm-list-row b{font-size:1.22rem}
+.adm-list-row span{font-size:1.05rem}
+.adm-pay{font-size:1rem;padding:6px 18px}
+.adm-form-grid{gap:18px}
+.adm-itin h3{font-size:1.3rem}
+.adm-itin .hint{font-size:1.02rem}
+.adm-itin-row{padding:18px;border-radius:16px;border-width:2px;gap:14px}
+.adm-itin-row .subtotal{font-size:1.25rem}
+.adm-calc{padding:24px;border-radius:18px}
+.adm-calc .row{font-size:1.12rem;padding:8px 0}
+.adm-calc .total{font-size:1.25rem}
+.adm-calc .total b{font-size:2rem}
+.adm-msg{font-size:1.08rem}
+.adm-export-bar{display:grid;gap:16px;margin-bottom:20px}
+@media(min-width:820px){.adm-export-bar{grid-template-columns:1fr 1fr 1fr auto;align-items:end}}
+.adm-export-bar .adm-btn{min-height:72px;font-size:1.2rem}
+
 /* 列印預覽 */
 .print-overlay{--a-sea:#0e7490;--a-deep:#0a3d52;--a-line:#d6e3e7;position:fixed;inset:0;z-index:100;background:rgba(8,28,36,.78);overflow:auto;padding:18px 12px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .print-toolbar{max-width:820px;margin:0 auto 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:#eaf6f8}
@@ -615,6 +719,134 @@ body.printing-preview .print-overlay{position:static;overflow:visible;background
 body.printing-preview .print-toolbar{display:none!important}
 body.printing-preview .print-sheet{box-shadow:none;max-width:none;border-radius:0;padding:0}
 }
+
+/* ---------- 活動資料管理（增刪改查） ---------- */
+img,svg{max-width:100%}
+body{overflow-x:clip}
+.adm-tab{min-width:0}
+.adm-tab>span:last-child{min-width:0}
+.adm-form-grid>*,.act-grid>*,.adm-export-bar>*,.act-toolbar>*,.adm-itin-row>*{min-width:0}
+.adm-field input,.adm-field select,.adm-field textarea{max-width:100%}
+#adm-itin-presets .adm-btn{flex-direction:column;align-items:flex-start;gap:1px;height:auto;text-align:left}
+#adm-itin-presets .adm-btn small{font-size:.9rem;font-weight:500;opacity:.78}
+.act-toolbar{display:grid;gap:14px;margin-bottom:20px}
+@media(min-width:760px){.act-toolbar{grid-template-columns:2fr 1fr 1fr auto;align-items:end}}
+.act-toolbar .adm-btn{min-height:64px;white-space:nowrap}
+.act-layout{display:grid;gap:20px;align-items:start}
+@media(min-width:1024px){.act-layout{grid-template-columns:400px minmax(0,1fr)}.act-form{position:sticky;top:84px}}
+.act-form{background:#f2f8f9;border:2px solid var(--a-line);border-radius:18px;padding:22px}
+.act-form h3{font-size:1.5rem;margin:0 0 6px}
+.act-form .hint{color:var(--a-muted);font-size:1rem;margin:0 0 18px}
+.act-grid{display:grid;gap:14px}
+@media(min-width:520px) and (max-width:1023px){.act-grid{grid-template-columns:1fr 1fr}.act-grid .full{grid-column:1/-1}}
+.act-actions{display:grid;gap:10px;margin-top:14px}
+@media(min-width:520px){.act-actions{grid-template-columns:1fr 1fr}.act-actions .primary{grid-column:1/-1}}
+.act-count{font-size:1.1rem;font-weight:700;margin:0 0 6px}
+.act-list{display:grid;gap:14px}
+@media(min-width:641px) and (max-width:1023px){.act-list{grid-template-columns:1fr 1fr}}
+@media(min-width:1280px){.act-list{grid-template-columns:1fr 1fr}}
+.act-card{border:3px solid #0b7a5c;background:#eaf7f0;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:11px;min-width:0}
+.act-card.off{border-color:#9db4bc;background:#eef2f3}
+.act-card h3{margin:0;font-size:1.45rem;line-height:1.35;overflow-wrap:anywhere}
+.act-meta{display:flex;flex-wrap:wrap;gap:8px}
+.act-pill{font-size:.95rem;font-weight:700;border-radius:999px;padding:4px 14px;background:#fff;border:2px solid var(--a-line);color:var(--a-deep)}
+.act-pill.on{background:#0b7a5c;border-color:#0b7a5c;color:#fff}
+.act-pill.off{background:#546e7a;border-color:#546e7a;color:#fff}
+.act-prices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.act-price{background:rgba(255,255,255,.88);border-radius:12px;padding:12px 14px;min-width:0}
+.act-price span{display:block;color:var(--a-muted);font-size:.95rem;font-weight:700}
+.act-price b{font-size:1.35rem;overflow-wrap:anywhere}
+.act-price b.unset{color:#b06f00;font-size:1.12rem}
+.act-desc{margin:0;color:#33545f;overflow-wrap:anywhere}
+.act-desc b{color:var(--a-ink)}
+.act-card-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:auto}
+.act-card-actions .adm-btn{min-height:56px;padding:9px 6px;font-size:1.02rem}
+.act-confirm{grid-column:1/-1;background:#fdecec;border:2px solid #b42318;border-radius:12px;padding:14px;font-size:1.02rem}
+.act-confirm p{margin:0 0 12px}
+.act-confirm .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.act-confirm .adm-btn{min-height:54px;background:#b42318;border-color:#b42318;color:#fff}
+.act-confirm .adm-btn.ghost{background:#fff;color:var(--a-deep);border-color:var(--a-line)}
+.act-empty{border:2px dashed #9db4bc;border-radius:18px;padding:30px 22px;text-align:center;color:var(--a-muted);font-size:1.08rem}
+.act-empty p{margin:0 0 16px}
+
+/* ---------- 五大功能分頁：手機 2 欄、平板 3+2、桌機 5 欄 ---------- */
+.adm-tabs{grid-template-columns:1fr 1fr}
+@media(min-width:641px) and (max-width:1099px){
+.adm-tabs{grid-template-columns:repeat(6,1fr)}
+.adm-tab{grid-column:span 2}
+.adm-tab:nth-child(4),.adm-tab:nth-child(5){grid-column:span 3}
+}
+@media(min-width:1100px){
+.adm-tabs{grid-template-columns:repeat(5,1fr)}
+.adm-tab{flex-direction:column;align-items:flex-start;gap:10px}
+.adm-tab b{font-size:1.3rem}
+}
+
+/* ---------- 平板（641–1023px） ---------- */
+@media(min-width:641px) and (max-width:1023px){
+.adm-kpis{grid-template-columns:repeat(4,1fr)}
+.adm-kpi{padding:16px}
+.adm-kpi b{font-size:2.2rem}
+.adm-kpi span{font-size:1rem}
+.adm-room-grid{grid-template-columns:1fr 1fr}
+.pillars{grid-template-columns:1fr 1fr}
+.svc-grid{grid-template-columns:1fr 1fr}
+.o2-rooms{grid-template-columns:1fr 1fr}
+.o2-near,.o2-traffic{grid-template-columns:1fr 1fr}
+.doc-meta{grid-template-columns:1fr 1fr}
+.steps{grid-template-columns:1fr 1fr}
+}
+
+/* ---------- 手機（≤640px） ---------- */
+@media(max-width:640px){
+section{padding:48px 0}
+.o2 section{padding:44px 0}
+.brand small{display:none}
+.nav-in{gap:8px}
+.brand{font-size:.98rem;flex:none}
+.nav-o2{padding:8px 11px;font-size:.88rem;flex:none}
+.nav-cta{padding:8px 11px;font-size:.85rem;white-space:nowrap;flex:none}
+.term-body{font-size:.76rem;padding:16px 14px 4px}
+.term-foot div{padding:12px 10px}
+.term-foot b{font-size:1.05rem}
+.tab{flex:1;padding:10px 8px;font-size:.95rem}
+.tab-panel{border-radius:0 0 16px 16px;padding:24px 18px}
+.o2-hero{padding:32px 0 40px}
+.o2-hero figcaption{left:12px;right:12px}
+.o2-call{padding:9px 14px;font-size:.88rem}
+.adm-wrap{padding:18px 12px 56px}
+.adm-head h1{font-size:1.95rem}
+.adm-head p{font-size:1.02rem}
+.adm-demo{font-size:.98rem;padding:14px 16px}
+.adm-tabs{gap:10px}
+.adm-tab{padding:14px;gap:8px}
+.adm-tab .no{width:38px;height:38px;font-size:1.1rem}
+.adm-tab b{font-size:1.16rem;white-space:normal}
+.adm-tab span{font-size:.92rem;white-space:normal}
+.adm-tab:last-child{grid-column:1/-1;flex-direction:row;align-items:center}
+.adm-kpi{padding:16px}
+.adm-kpi b{font-size:2.4rem}
+.adm-room{padding:18px}
+.adm-room h3{font-size:1.3rem}
+.adm-price-edit{gap:8px;padding:10px}
+.adm-price-edit input{font-size:1.05rem;min-height:52px}
+.adm-list-row{padding:16px}
+.adm-list-row .adm-btn{flex:1}
+.adm-export-bar .adm-btn,.adm-form-actions .adm-btn{width:100%}
+.adm-itin-row{padding:14px}
+.adm-tl-head,.adm-tl-row{gap:3px}
+.adm-tl-head div{font-size:.74rem;line-height:1.35;padding:6px 0;overflow-wrap:anywhere}
+.adm-tl-cell{min-height:68px;font-size:.8rem;padding:4px 1px;overflow-wrap:anywhere}
+.adm-datebar .adm-btn{font-size:.98rem}
+.act-card{padding:16px}
+.act-card h3{font-size:1.3rem}
+.act-price b{font-size:1.15rem}
+.act-toolbar .adm-btn{width:100%}
+.print-sheet{padding:24px 16px}
+.ps-table{font-size:.86rem}
+.ps-table th,.ps-table td{padding:7px 6px;overflow-wrap:anywhere}
+.inquiry textarea,.req-field input,.req-field select,.req-field textarea,.req-row select{font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -628,6 +860,7 @@ body.printing-preview .print-sheet{box-shadow:none;max-width:none;border-radius:
 <a href="#cases">實戰案例</a>
 <a href="#about">關於</a>
 </nav>
+<a class="nav-o2" href="/o2/">O<sup>2</sup>&nbsp;精品會館&nbsp;→</a>
 <a class="btn small nav-cta" href="#contact">啟動合作</a>
 </div>
 </header>
@@ -644,6 +877,7 @@ body.printing-preview .print-sheet{box-shadow:none;max-width:none;border-radius:
 <div class="hero-cta">
 <a class="btn" href="#contact">預約效能診斷 →</a>
 <a class="btn ghost" href="#cases">看實戰案例</a>
+<a class="btn ghost o2-hero-link" href="/o2/">O2 精品會館（澎湖）→</a>
 </div>
 <div class="hero-tags">
 <span>DATABASE · BACKEND · OPERATIONS</span>
@@ -1098,9 +1332,9 @@ body.printing-preview .print-sheet{box-shadow:none;max-width:none;border-radius:
 <div class="o2-sys">
 <a class="o2-sys-card" href="/o2/admin/">
 <span class="code">/o2/admin</span>
-<h3>房務儀表板（試作版）</h3>
-<p>7 間房即時房況、日期查詢與時程表、訂房計價與列印預覽簽名單，可直接操作體驗。</p>
-<span class="go">開啟儀表板 →</span>
+<h3>房務管理（試作版）</h3>
+<p>五大功能：房況總覽、訂房時程表、新增訂房、活動資料管理、顧客訂單匯出。大字體、大按鈕，操作人員一看就懂。</p>
+<span class="go">開啟房務管理 →</span>
 </a>
 <a class="o2-sys-card" href="/o2/proposal/">
 <span class="code">/o2/proposal</span>
@@ -1139,16 +1373,13 @@ body.printing-preview .print-sheet{box-shadow:none;max-width:none;border-radius:
 </footer>
 </div>
 
-<!-- O2 房務儀表板: /o2/admin -->
+<!-- O2 房務管理: /o2/admin（五個功能：房況總覽／訂房時程表／新增訂房／活動資料管理／顧客訂單匯出） -->
 <div class="admin" id="admin-page" hidden>
 <header class="adm-top">
 <div class="adm-wrap adm-top-in" style="padding-top:6px;padding-bottom:6px">
-<a class="adm-brand" href="/o2/admin/">O<sup>2</sup> 房務儀表板<small>HOUSEKEEPING DASHBOARD</small></a>
+<a class="adm-brand" href="/o2/admin/">O<sup>2</sup> 精品會館 · 房務管理<small>HOUSEKEEPING</small></a>
 <nav aria-label="房務系統導覽">
 <a href="/o2/">回 O2 會館</a>
-<a href="/o2/admin/" aria-current="page">儀表板</a>
-<a href="/o2/proposal/">企劃書</a>
-<a href="/o2/requirements/">需求表</a>
 </nav>
 </div>
 </header>
@@ -1156,69 +1387,102 @@ body.printing-preview .print-sheet{box-shadow:none;max-width:none;border-radius:
 <main class="adm-wrap">
 <div class="adm-head">
 <div>
-<h1>今日房況與訂房作業</h1>
-<p>7 間房即時狀態、查某日房況、建訂單自動計價，最後產生列印預覽給客人確認簽名。</p>
-</div>
-<div class="adm-datebar">
-<button class="adm-btn ghost small" type="button" id="adm-prev-day">← 前一天</button>
-<label for="adm-query-date">查詢日期</label>
-<input type="date" id="adm-query-date" aria-label="查詢日期" />
-<button class="adm-btn ghost small" type="button" id="adm-today">今天</button>
-<button class="adm-btn ghost small" type="button" id="adm-next-day">後一天 →</button>
+<h1>O<sup>2</sup> 精品會館</h1>
+<p>房間編號照會館原編號：I、II、III、V、VI、VII、VIII（沒有 IV）。點下方大按鈕切換功能，一次只做一件事。</p>
 </div>
 </div>
 
-<p class="adm-demo"><strong>試作版說明：</strong>以下為示範資料，操作只保留在本次開啟的頁面，重新整理會回到示範狀態。正式上線需接後端資料庫與登入權限，才能多人同步、長期保存訂單。</p>
+<p class="adm-demo"><strong>試作版：</strong>目前是示範資料，重新整理會回到示範狀態；正式上線接資料庫與登入後，資料才會保存、多人同步。合作訂房平台：<strong>Agoda</strong> 與 <strong>Booking.com</strong>。活動價格尚未設定，請到「活動資料管理」填入淡季／旺季價。</p>
 
+<div class="adm-tabs" role="tablist" aria-label="房務管理功能">
+<button class="adm-tab" type="button" role="tab" data-adm-view="dashboard" aria-selected="true"><span class="no">1</span><span><b>房況總覽</b><span>今天每間房狀況</span></span></button>
+<button class="adm-tab" type="button" role="tab" data-adm-view="schedule" aria-selected="false"><span class="no">2</span><span><b>訂房時程表</b><span>輸入日期查房況</span></span></button>
+<button class="adm-tab" type="button" role="tab" data-adm-view="booking" aria-selected="false"><span class="no">3</span><span><b>新增訂房</b><span>建訂單算金額</span></span></button>
+<button class="adm-tab" type="button" role="tab" data-adm-view="activities" aria-selected="false"><span class="no">4</span><span><b>活動資料管理</b><span>新增查詢修改刪除</span></span></button>
+<button class="adm-tab" type="button" role="tab" data-adm-view="export" aria-selected="false"><span class="no">5</span><span><b>顧客訂單匯出</b><span>下載 Excel 資料</span></span></button>
+</div>
+
+<!-- 1 房況總覽 -->
+<div data-adm-panel="dashboard">
 <div class="adm-kpis" id="adm-kpis" aria-live="polite"></div>
-
-<div class="adm-layout">
-<section class="adm-card" id="adm-rooms-card" aria-labelledby="adm-rooms-h">
-<h2 id="adm-rooms-h">房間即時狀況</h2>
-<p class="sub">入住 → 退房待整理 → 整理中 → 整理完畢待檢查 → 檢查通過可入住。用「下一步」快速推進，或直接下拉改狀態。</p>
+<section class="adm-card" aria-labelledby="adm-rooms-h">
+<h2 id="adm-rooms-h">房況總覽</h2>
+<p class="sub">顏色就是狀態：<strong style="color:#0b7a5c">綠色可入住</strong>、<strong style="color:#0a3d52">深藍入住中</strong>、<strong style="color:#b42318">紅色待整理</strong>、<strong style="color:#b06f00">黃色整理中</strong>、<strong style="color:#6d4fc2">紫色待檢查</strong>。按大按鈕推進下一步即可。淡季／旺季房價可直接改，改完新訂房會自動帶入。</p>
 <div class="adm-room-grid" id="adm-room-grid"></div>
 <details class="adm-add-room">
 <summary>＋ 未來新增房間（擴充房數）</summary>
 <div class="adm-inline-form">
 <div class="adm-field"><label for="adm-new-room-name">房間名稱</label><input id="adm-new-room-name" type="text" placeholder="例如：花園景觀四人房" /></div>
 <div class="adm-field"><label for="adm-new-room-cap">可住人數</label><input id="adm-new-room-cap" type="number" min="1" max="30" value="4" /></div>
-<div class="adm-field"><label for="adm-new-room-price">房費／晚（NT$）</label><input id="adm-new-room-price" type="number" min="0" step="10" value="4180" /></div>
+<div class="adm-field"><label for="adm-new-room-price">淡季房費／晚（NT$）</label><input id="adm-new-room-price" type="number" min="0" step="10" value="4180" /></div>
+<div class="adm-field"><label for="adm-new-room-price-peak">旺季房費／晚（NT$）</label><input id="adm-new-room-price-peak" type="number" min="0" step="10" value="4180" /></div>
 <button class="adm-btn" type="button" id="adm-add-room-btn">新增房間</button>
 </div>
 </details>
 </section>
+</div>
 
-<section class="adm-card" id="adm-form-card" aria-labelledby="adm-form-h">
+<!-- 2 訂房時程表 -->
+<div data-adm-panel="schedule" hidden>
+<section class="adm-card" aria-labelledby="adm-timeline-h">
+<h2 id="adm-timeline-h">訂房時程表</h2>
+<p class="sub">在日期格子裡<strong>直接輸入日期</strong>（年／月／日），或按「前一天／後一天」慢慢看；往前查、往後查都可以。點空房格子直接訂房，點已訂格子看該筆訂單。</p>
+<div class="adm-datebar">
+<button class="adm-btn ghost" type="button" id="adm-prev-day">← 前一天</button>
+<div class="adm-field"><label for="adm-query-date">查詢日期（可直接輸入）</label>
+<input type="date" id="adm-query-date" aria-label="查詢日期，可直接輸入年月日" /></div>
+<button class="adm-btn" type="button" id="adm-today">回到今天</button>
+<button class="adm-btn ghost" type="button" id="adm-next-day">後一天 →</button>
+</div>
+<div class="adm-legend">
+<span><i style="background:#0a3d52"></i>已訂／入住</span>
+<span><i style="background:#f59e0b;border:1px solid #b06f00"></i>退房日</span>
+<span><i style="background:#eaf7f0;border:1px solid #0b7a5c"></i>空房</span>
+<span><i style="background:#fff;box-shadow:inset 0 0 0 3px #b42318"></i>今天</span>
+</div>
+<div id="adm-timeline"></div>
+<h2 id="adm-day-h" style="margin-top:34px">該日房間情況</h2>
+<p class="sub" id="adm-day-sub"></p>
+<div class="adm-list" id="adm-day-list"></div>
+</section>
+</div>
+
+<!-- 3 新增訂房 -->
+<div data-adm-panel="booking" hidden>
+<section class="adm-card" id="adm-form-card" aria-labelledby="adm-form-h" style="max-width:980px;margin:0 auto">
 <h2 id="adm-form-h">新增訂房</h2>
-<p class="sub">填客人資料與行程，金額自動計算：行程單價 × 人數 ＋ 房費 × 晚數。</p>
+<p class="sub">填客人資料，金額自動計算：行程單價 × 人數 ＋ 房費 × 晚數。房價與行程價格有淡旺季之分，都可以直接改數字。</p>
 <form id="adm-booking-form" novalidate>
 <input type="hidden" id="adm-b-id" value="" />
 <div class="adm-form-grid">
 <div class="adm-field full"><label for="adm-b-room">房間</label><select id="adm-b-room" aria-label="房間"></select></div>
-<div class="adm-field"><label for="adm-b-checkin">入住日期</label><input type="date" id="adm-b-checkin" aria-label="入住日期" required /></div>
-<div class="adm-field"><label for="adm-b-checkout">退房日期</label><input type="date" id="adm-b-checkout" aria-label="退房日期" required /></div>
+<div class="adm-field"><label for="adm-b-checkin">入住日期（可直接輸入）</label><input type="date" id="adm-b-checkin" aria-label="入住日期，可直接輸入" required /></div>
+<div class="adm-field"><label for="adm-b-checkout">退房日期（可直接輸入）</label><input type="date" id="adm-b-checkout" aria-label="退房日期，可直接輸入" required /></div>
 <div class="adm-field"><label for="adm-b-name">客人姓名 *</label><input type="text" id="adm-b-name" autocomplete="name" placeholder="例如：陳小華" required /></div>
 <div class="adm-field"><label for="adm-b-phone">電話 *</label><input type="tel" id="adm-b-phone" autocomplete="tel" placeholder="09xx-xxx-xxx" required /></div>
-<div class="adm-field full"><label for="adm-b-address">地址 <span class="opt">（不強制）</span></label><input type="text" id="adm-b-address" autocomplete="street-address" placeholder="可留空" /></div>
+<div class="adm-field full"><label for="adm-b-address">地址 <span class="opt">（不強制，可留空）</span></label><input type="text" id="adm-b-address" autocomplete="street-address" placeholder="可留空" /></div>
 <div class="adm-field"><label for="adm-b-guests">入住人數</label><input type="number" id="adm-b-guests" aria-label="入住人數" min="1" max="60" value="2" /></div>
 <div class="adm-field"><label for="adm-b-source">訂房來源</label>
-<select id="adm-b-source" aria-label="訂房來源"><option>電話</option><option>LINE</option><option>現場</option><option>Agoda</option><option>Booking.com</option><option>其他平台</option></select></div>
-<div class="adm-field"><label for="adm-b-rate">房費／晚（NT$）</label><input type="number" id="adm-b-rate" aria-label="房費每晚" min="0" step="10" /></div>
+<select id="adm-b-source" aria-label="訂房來源"><option>電話</option><option>LINE</option><option>現場</option><option>Agoda</option><option>Booking.com</option></select>
+<span class="hint">合作平台只有 Agoda 與 Booking.com。</span></div>
+<div class="adm-field"><label for="adm-b-season">房價季節</label>
+<select id="adm-b-season" aria-label="房價季節"><option value="off">淡季價格</option><option value="peak">旺季價格</option><option value="custom">自訂金額（手動改）</option></select>
+<span class="hint">選淡季／旺季會自動帶入該房價格（在「房況總覽」可改）。</span></div>
+<div class="adm-field"><label for="adm-b-rate">本筆房費／晚（NT$）</label><input type="number" id="adm-b-rate" aria-label="本筆房費每晚，可直接修改" min="0" step="10" />
+<span class="hint">特殊價格直接改這格即可。</span></div>
 <div class="adm-field"><label for="adm-b-pay-status">是否已匯款</label>
 <select id="adm-b-pay-status" aria-label="是否已匯款"><option value="none">尚未匯款</option><option value="part">已匯訂金</option><option value="full">已全額匯款</option></select></div>
 <div class="adm-field"><label for="adm-b-paid">已收金額（NT$）</label><input type="number" id="adm-b-paid" aria-label="已收金額" min="0" step="10" value="0" /></div>
-<div class="adm-field"><label for="adm-b-note">備註</label><input type="text" id="adm-b-note" placeholder="加床、接送、特殊需求…" /></div>
+<div class="adm-field full"><label for="adm-b-note">備註</label><input type="text" id="adm-b-note" placeholder="加床、接送、特殊需求…" /></div>
 </div>
 
 <div class="adm-itin">
-<h3>行程項目</h3>
-<p class="hint">每項行程以「單價 × 人數」計算。快速加入的是範例項目，價格請依實際報價修改。</p>
+<h3>活動行程</h3>
+<p class="hint">點下方活動按鈕加入，價格依上方「房價季節」（淡季／旺季）從「活動資料管理」自動帶入，帶入後仍可直接改數字。每項以「單價 × 數量」計算。</p>
+<div class="adm-itin-presets" id="adm-itin-presets"></div>
 <div class="adm-itin-presets">
-<button class="adm-btn ghost small" type="button" data-itin-preset="跳島行程">＋ 跳島行程</button>
-<button class="adm-btn ghost small" type="button" data-itin-preset="北海／南海行程">＋ 北海／南海行程</button>
-<button class="adm-btn ghost small" type="button" data-itin-preset="機車租賃">＋ 機車租賃</button>
-<button class="adm-btn ghost small" type="button" data-itin-preset="烤肉食材">＋ 烤肉食材</button>
 <button class="adm-btn ghost small" type="button" id="adm-itin-add">＋ 自訂項目</button>
+<button class="adm-btn ghost small" type="button" id="adm-go-activities">管理活動資料 →</button>
 </div>
 <div id="adm-itin-rows"></div>
 </div>
@@ -1240,55 +1504,70 @@ body.printing-preview .print-sheet{box-shadow:none;max-width:none;border-radius:
 </div>
 </form>
 </section>
-
-<section class="adm-card" id="adm-timeline-card" aria-labelledby="adm-timeline-h">
-<h2 id="adm-timeline-h">時程表（查詢日起 7 天）</h2>
-<p class="sub">點任一格可把該日期與房間帶入右側訂房表單；藍色為已訂住宿夜，黃色為退房日。</p>
-<div class="adm-legend">
-<span><i style="background:#0e7490"></i>已訂／入住夜</span>
-<span><i style="background:#fdf0d5;border:1px solid #ecd9b4"></i>退房日</span>
-<span><i style="background:#f4f9fa;border:1px solid #d6e3e7"></i>空房</span>
-<span><i style="background:#fff;box-shadow:inset 0 0 0 2px #b06f00"></i>今天</span>
-</div>
-<div id="adm-timeline"></div>
-</section>
-
-<section class="adm-card" id="adm-day-card" aria-labelledby="adm-day-h">
-<h2 id="adm-day-h">該日房間情況</h2>
-<p class="sub" id="adm-day-sub"></p>
-<div class="adm-list" id="adm-day-list"></div>
-</section>
 </div>
 
-<div class="adm-below">
-<section class="adm-card" aria-labelledby="adm-orders-h">
-<h2 id="adm-orders-h">近期訂單</h2>
-<p class="sub">點「編輯」載入表單修改；點「確認單」直接開列印預覽。</p>
+<!-- 4 活動資料管理：增刪改查 -->
+<div data-adm-panel="activities" hidden>
+<section class="adm-card" aria-labelledby="adm-act-h">
+<h2 id="adm-act-h">活動資料管理</h2>
+<p class="sub">活動在這裡<strong>新增、查詢、修改、刪除</strong>。改好淡季／旺季價格後，到「新增訂房」點活動按鈕就會自動帶入價格；<strong>停用</strong>的活動不會出現在訂房頁，已建立的訂單金額不受影響。</p>
+<div class="act-toolbar">
+<div class="adm-field"><label for="adm-act-search">查詢活動</label><input type="search" id="adm-act-search" placeholder="輸入活動名稱或關鍵字" aria-label="查詢活動，輸入名稱或關鍵字" /></div>
+<div class="adm-field"><label for="adm-act-filter-cat">類別</label>
+<select id="adm-act-filter-cat" aria-label="依類別篩選活動"><option value="">全部類別</option><option>海上行程</option><option>陸上行程</option><option>租賃</option><option>餐飲</option><option>其他</option></select></div>
+<div class="adm-field"><label for="adm-act-filter-status">狀態</label>
+<select id="adm-act-filter-status" aria-label="依狀態篩選活動"><option value="">全部狀態</option><option value="on">啟用中</option><option value="off">已停用</option></select></div>
+<button class="adm-btn" type="button" id="adm-act-new">＋ 新增活動</button>
+</div>
+<div class="act-layout">
+<form class="act-form" id="adm-act-form" novalidate>
+<input type="hidden" id="adm-act-id" value="" />
+<h3 id="adm-act-form-h">新增活動</h3>
+<p class="hint" id="adm-act-form-hint">填好按「儲存活動」，列表馬上出現；價格先留 0 也可以，之後再按編輯補上。</p>
+<div class="act-grid">
+<div class="adm-field full"><label for="adm-act-name">活動名稱 *</label><input type="text" id="adm-act-name" placeholder="例如：跳島行程" required /></div>
+<div class="adm-field"><label for="adm-act-category">類別</label>
+<select id="adm-act-category" aria-label="活動類別"><option>海上行程</option><option>陸上行程</option><option>租賃</option><option>餐飲</option><option>其他</option></select></div>
+<div class="adm-field"><label for="adm-act-unit">計價單位</label>
+<select id="adm-act-unit" aria-label="計價單位"><option value="人">每人</option><option value="台">每台</option><option value="份">每份</option><option value="組">每組</option><option value="次">每次</option></select></div>
+<div class="adm-field"><label for="adm-act-price-off">淡季價格（NT$）</label><input type="number" id="adm-act-price-off" min="0" step="10" value="0" aria-label="淡季價格" /></div>
+<div class="adm-field"><label for="adm-act-price-peak">旺季價格（NT$）</label><input type="number" id="adm-act-price-peak" min="0" step="10" value="0" aria-label="旺季價格" /></div>
+<div class="adm-field"><label for="adm-act-duration">活動時間／時長 <span class="opt">（可留空）</span></label><input type="text" id="adm-act-duration" placeholder="例如：半天、09:00 出發" /></div>
+<div class="adm-field"><label for="adm-act-status">狀態</label>
+<select id="adm-act-status" aria-label="活動狀態"><option value="on">啟用（訂房頁可選）</option><option value="off">停用（訂房頁隱藏）</option></select></div>
+<div class="adm-field full"><label for="adm-act-note">說明 <span class="opt">（集合地點、注意事項，可留空）</span></label><textarea id="adm-act-note" placeholder="例如：南海碼頭集合，請提前 20 分鐘到"></textarea></div>
+</div>
+<p class="adm-msg" id="adm-act-msg" role="status"></p>
+<div class="act-actions">
+<button class="adm-btn primary" type="submit" id="adm-act-save">儲存活動</button>
+<button class="adm-btn ghost" type="button" id="adm-act-cancel" hidden>取消編輯</button>
+<button class="adm-btn ghost" type="button" id="adm-act-clear">清空重填</button>
+</div>
+</form>
+<div>
+<p class="act-count" id="adm-act-count" aria-live="polite"></p>
+<p class="adm-msg" id="adm-act-list-msg" role="status"></p>
+<div class="act-list" id="adm-act-list"></div>
+</div>
+</div>
+</section>
+</div>
+
+<!-- 5 顧客訂單匯出 -->
+<div data-adm-panel="export" hidden>
+<section class="adm-card" aria-labelledby="adm-export-h">
+<h2 id="adm-export-h">顧客訂單匯出</h2>
+<p class="sub">選日期範圍（不選就是全部）與來源，按大按鈕下載 Excel 可開啟的 CSV，含客人姓名、電話、房間、金額與匯款狀態。</p>
+<div class="adm-export-bar">
+<div class="adm-field"><label for="adm-export-from">入住日 從（可留空）</label><input type="date" id="adm-export-from" aria-label="匯出入住日起，可直接輸入" /></div>
+<div class="adm-field"><label for="adm-export-to">入住日 到（可留空）</label><input type="date" id="adm-export-to" aria-label="匯出入住日訖，可直接輸入" /></div>
+<div class="adm-field"><label for="adm-export-source">訂房來源</label>
+<select id="adm-export-source" aria-label="匯出訂房來源"><option value="">全部來源</option><option>電話</option><option>LINE</option><option>現場</option><option>Agoda</option><option>Booking.com</option></select></div>
+<button class="adm-btn" type="button" id="adm-export-btn">⬇ 下載訂房資料</button>
+</div>
+<p class="adm-msg" id="adm-export-msg" role="status"></p>
+<p class="sub" id="adm-export-count" style="margin-bottom:16px"></p>
 <div class="adm-list" id="adm-order-list"></div>
-</section>
-
-<section class="adm-card" aria-labelledby="adm-ota-h">
-<h2 id="adm-ota-h">Agoda 等訂房平台資料，能抓嗎？</h2>
-<p class="sub">結論：可以串接，但不能直接爬公開網頁抓訂單——客人姓名、電話與金額只在業者後台，必須用業主帳號授權。實務上三條路：</p>
-<div class="adm-routes">
-<div class="adm-route"><span class="tag">ROUTE 1 · 推薦</span><b>Channel Manager（通道管理）串接</b>
-<p>透過通道管理服務一次串 Agoda、Booking.com、Expedia 等平台：新訂單自動進房務系統、房況即時同步回各平台，避免超賣與撞房。需業主提供各平台後台授權，通常有月費，正式版建議走這條。</p></div>
-<div class="adm-route"><span class="tag">ROUTE 2</span><b>平台官方 API（合作夥伴申請）</b>
-<p>Agoda 業者後台（YCS）有合作夥伴 API 可申請，核准後以正式憑證拉訂單與推房況。申請門檻與審核時間較長，適合量大或要自建串接時評估。</p></div>
-<div class="adm-route"><span class="tag">ROUTE 3 · 過渡</span><b>Email 通知／CSV／iCal 匯入</b>
-<p>先用訂單通知信或後台匯出的 CSV 匯入；iCal 通常只有封房日期，沒有完整客人電話與金額，只能防撞房。下方可直接試匯入 CSV，格式見說明。</p></div>
-</div>
-<div class="adm-import">
-<label for="adm-csv" style="font-weight:700;display:block;margin-bottom:8px">匯入訂單 CSV（過渡作法）</label>
-<textarea id="adm-csv" placeholder="入住日,退房日,房間代號,姓名,電話,人數,來源,匯款狀態&#10;2026-12-20,2026-12-22,V,陳小華,0912345678,2,Agoda,已匯訂金"></textarea>
-<p style="color:var(--a-muted);font-size:.88rem;margin:10px 0 0">欄位順序：<code>入住日,退房日,房間代號,姓名,電話,人數,來源,匯款狀態</code>。房間代號用 I、II、III、V、VI、VII、VIII；匯款狀態填「尚未匯款／已匯訂金／已全額匯款」。撞房的列會自動跳過並回報。</p>
-<div class="row">
-<button class="adm-btn" type="button" id="adm-csv-import">匯入訂單</button>
-<label class="adm-btn ghost" for="adm-csv-file" style="cursor:pointer">選擇 CSV 檔</label>
-<input type="file" id="adm-csv-file" accept=".csv,text/csv,text/plain" hidden />
-<span class="adm-msg" id="adm-csv-msg" role="status" style="margin:0"></span>
-</div>
-</div>
 </section>
 </div>
 </main>
@@ -1641,8 +1920,8 @@ var homeParts = [document.querySelector('header.nav'), document.querySelector('m
 var homeTitle = document.title;
 var o2Sections = {about:'o2-about', rooms:'o2-rooms', nearby:'o2-nearby', system:'o2-system', contact:'o2-contact'};
 var lastView = null;
-function route(){
-var hash = location.hash || '';
+function route(forcedHash){
+var hash = (typeof forcedHash === 'string' && forcedHash) ? forcedHash : (location.hash || '');
 var path = location.pathname || '';
 var view = 'home';
 if (/^#\/o2\/admin(\/|$)/.test(hash) || /\/o2\/admin\/?$/.test(path)) view = 'admin';
@@ -1655,7 +1934,7 @@ proposalPage.hidden = view !== 'proposal';
 requirementsPage.hidden = view !== 'requirements';
 homeParts.forEach(function(el){ if (el) el.hidden = view !== 'home'; });
 document.title =
-view === 'admin' ? 'O2 房務儀表板 | O2 精品會館' :
+view === 'admin' ? 'O2 房務管理 | O2 精品會館' :
 view === 'proposal' ? 'O2 房務系統製作企劃書 | O2 精品會館' :
 view === 'requirements' ? 'O2 房務系統需求表 | O2 精品會館' :
 view === 'o2' ? 'O2 精品會館 | 澎湖海景民宿與包棟' : homeTitle;
@@ -1669,8 +1948,20 @@ window.scrollTo({top:0, behavior:'instant'});
 }
 lastView = view;
 }
-window.addEventListener('hashchange', route);
+window.addEventListener('hashchange', function(){ route(); });
 route();
+
+/* Hash-route links must switch views on tap even when the hash already
+   equals the target (no hashchange fires then) or the webview swallows it. */
+document.querySelectorAll('a[href^="#/"]').forEach(function(link){
+if (link.hasAttribute('data-doc-anchor')) return;
+link.addEventListener('click', function(e){
+var h = link.getAttribute('href');
+e.preventDefault();
+if (location.hash !== h){ try { location.hash = h; } catch (err) {} }
+route(h);
+});
+});
 
 /* proposal TOC anchors (hash is used by the router, so scroll manually) */
 document.querySelectorAll('[data-doc-anchor]').forEach(function(link){
@@ -1879,14 +2170,15 @@ maintenance:['available','解除封房']
 };
 var ADM_PAY = {none:'尚未匯款', part:'已匯訂金', full:'已全額匯款'};
 
+/* 房號照會館原編號 I、II、III、V、VI、VII、VIII（跳過 IV）；price=淡季、pricePeak=旺季，皆可在房況總覽直接改 */
 var admRooms = [
-{id:'r1', code:'ROOM I', name:'庭園景觀四人房', cap:4, price:4180, status:'occupied'},
-{id:'r2', code:'ROOM II', name:'精緻景觀六人房', cap:6, price:5180, status:'cleaning'},
-{id:'r3', code:'ROOM III', name:'精緻浴缸四人房', cap:4, price:4180, status:'inspect'},
-{id:'r5', code:'ROOM V', name:'高級海景雙人房', cap:2, price:3180, status:'available'},
-{id:'r6', code:'ROOM VI', name:'精緻景觀四人房', cap:4, price:4180, status:'checkout'},
-{id:'r7', code:'ROOM VII', name:'豪華海景四人房', cap:4, price:4480, status:'occupied'},
-{id:'r8', code:'ROOM VIII', name:'星空海景六人房', cap:6, price:8680, status:'reserved'}
+{id:'r1', code:'ROOM I', name:'庭園景觀四人房', cap:4, price:4180, pricePeak:4180, status:'occupied'},
+{id:'r2', code:'ROOM II', name:'精緻景觀六人房', cap:6, price:5180, pricePeak:5180, status:'cleaning'},
+{id:'r3', code:'ROOM III', name:'精緻浴缸四人房', cap:4, price:4180, pricePeak:4180, status:'inspect'},
+{id:'r5', code:'ROOM V', name:'高級海景雙人房', cap:2, price:3180, pricePeak:3180, status:'available'},
+{id:'r6', code:'ROOM VI', name:'精緻景觀四人房', cap:4, price:4180, pricePeak:4180, status:'checkout'},
+{id:'r7', code:'ROOM VII', name:'豪華海景四人房', cap:4, price:4480, pricePeak:4480, status:'occupied'},
+{id:'r8', code:'ROOM VIII', name:'星空海景六人房', cap:6, price:8680, pricePeak:8680, status:'reserved'}
 ];
 var admSeq = 100;
 function admBooking(roomId, ci, co, name, guests, source, payStatus, paid, itin){
@@ -1911,6 +2203,15 @@ return {nights:Math.max(0, nightsBetween(b.checkin, b.checkout)), roomFee:Math.m
 }
 admBookings.forEach(function(b){ if (b.payStatus === 'full'){ var t = bookingTotal(b); b.paid = t.roomFee + t.itin; } });
 
+/* 活動資料：名稱沿用原訂房頁的四個活動；價格未設定（0），由業主在「活動資料管理」填淡季／旺季價 */
+var admActivities = [
+{id:'act1', name:'跳島行程', category:'海上行程', unit:'人', priceOff:0, pricePeak:0, duration:'', note:'', enabled:true},
+{id:'act2', name:'北海／南海行程', category:'海上行程', unit:'人', priceOff:0, pricePeak:0, duration:'', note:'', enabled:true},
+{id:'act3', name:'機車租賃', category:'租賃', unit:'台', priceOff:0, pricePeak:0, duration:'', note:'', enabled:true},
+{id:'act4', name:'烤肉食材', category:'餐飲', unit:'份', priceOff:0, pricePeak:0, duration:'', note:'', enabled:true}
+];
+var admActPendingDelete = '';
+
 var admQueryDate = todayIso();
 function roomById(id){ return admRooms.filter(function(r){ return r.id === id; })[0]; }
 function bookingOnNight(roomId, iso){
@@ -1932,8 +2233,7 @@ var checkoutToday = admBookings.filter(function(b){ return b.checkout === t; }).
 var checkinToday = admBookings.filter(function(b){ return b.checkin === t; }).length;
 admEl('adm-kpis').innerHTML =
 '<div class="adm-kpi ok"><span>可入住</span><b>' + count('available') + '</b><small>共 ' + admRooms.length + ' 間房</small></div>' +
-'<div class="adm-kpi busy"><span>入住中／待入住</span><b>' + (count('occupied') + count('reserved')) + '</b><small>今日入住 ' + checkinToday + ' 組</small></div>' +
-'<div class="adm-kpi warn"><span>今日退房</span><b>' + checkoutToday + '</b><small>退房後自動進待整理</small></div>' +
+'<div class="adm-kpi busy"><span>入住中／待入住</span><b>' + (count('occupied') + count('reserved')) + '</b><small>今日入住 ' + checkinToday + ' 組 · 今日退房 ' + checkoutToday + ' 組</small></div>' +
 '<div class="adm-kpi warn"><span>待整理／整理中</span><b>' + (count('checkout') + count('cleaning')) + '</b><small>待整理 ' + count('checkout') + ' · 整理中 ' + count('cleaning') + '</small></div>' +
 '<div class="adm-kpi check"><span>整理完畢待檢查</span><b>' + count('inspect') + '</b><small>檢查通過才可入住</small></div>';
 }
@@ -1953,12 +2253,16 @@ else guestHtml = '<div class="guest">目前無訂單<span>可接新訂房</span>
 var options = Object.keys(ADM_STATUS).map(function(k){
 return '<option value="' + k + '"' + (room.status === k ? ' selected' : '') + '>' + ADM_STATUS[k] + '</option>';
 }).join('');
-return '<article class="adm-room">' +
+return '<article class="adm-room stcard-' + room.status + '">' +
 '<span class="code">' + esc(room.code) + '</span>' +
 '<h3>' + esc(room.name) + '</h3>' +
 '<span class="adm-status st-' + room.status + '">' + ADM_STATUS[room.status] + '</span>' +
-'<div class="meta">可住 ' + room.cap + ' 人 · ' + fmt(room.price) + '／晚</div>' +
+'<div class="meta">可住 ' + room.cap + ' 人</div>' +
 guestHtml +
+'<div class="adm-price-edit">' +
+'<div><label>淡季房費／晚</label><input type="number" min="0" step="10" value="' + room.price + '" data-room-price="' + room.id + '" aria-label="' + esc(room.name) + ' 淡季房費" /></div>' +
+'<div><label>旺季房費／晚</label><input type="number" min="0" step="10" value="' + room.pricePeak + '" data-room-price-peak="' + room.id + '" aria-label="' + esc(room.name) + ' 旺季房費" /></div>' +
+'<p class="full">價格可直接改，改完按 Enter 或點其他地方即生效。</p></div>' +
 '<div class="adm-room-actions">' +
 '<button class="adm-btn small" type="button" data-room-next="' + room.id + '">' + ADM_NEXT[room.status][1] + '</button>' +
 '<select data-room-status="' + room.id + '" aria-label="' + esc(room.name) + ' 狀態">' + options + '</select>' +
@@ -1975,6 +2279,18 @@ admEl('adm-room-grid').querySelectorAll('[data-room-status]').forEach(function(s
 sel.addEventListener('change', function(){
 roomById(sel.getAttribute('data-room-status')).status = sel.value;
 renderAll();
+});
+});
+admEl('adm-room-grid').querySelectorAll('[data-room-price]').forEach(function(inp){
+inp.addEventListener('change', function(){
+roomById(inp.getAttribute('data-room-price')).price = Number(inp.value) || 0;
+renderRoomSelect(); renderDay(); syncRateFromRoom(); updateCalc();
+});
+});
+admEl('adm-room-grid').querySelectorAll('[data-room-price-peak]').forEach(function(inp){
+inp.addEventListener('change', function(){
+roomById(inp.getAttribute('data-room-price-peak')).pricePeak = Number(inp.value) || 0;
+renderRoomSelect(); renderDay(); syncRateFromRoom(); updateCalc();
 });
 });
 }
@@ -1999,13 +2315,19 @@ admEl('adm-timeline').innerHTML = html;
 admEl('adm-timeline').querySelectorAll('[data-tl-room]').forEach(function(cell){
 cell.addEventListener('click', function(){
 var d = cell.getAttribute('data-tl-date');
+var roomId = cell.getAttribute('data-tl-room');
 setQueryDate(d);
-admEl('adm-b-room').value = cell.getAttribute('data-tl-room');
+var existing = bookingOnNight(roomId, d);
+if (existing){ loadBooking(existing); }
+else {
+resetForm();
+admEl('adm-b-room').value = roomId;
 syncRateFromRoom();
 admEl('adm-b-checkin').value = d;
 admEl('adm-b-checkout').value = addDays(d, 1);
 updateCalc();
-admEl('adm-form-card').scrollIntoView({behavior:'smooth', block:'start'});
+}
+showAdmView('booking');
 });
 });
 }
@@ -2028,7 +2350,7 @@ detail = esc(out.name) + ' · ' + out.guests + ' 人退房，之後待整理';
 action = '<button class="adm-btn ghost small" type="button" data-edit-booking="' + out.id + '">編輯訂單</button>';
 } else {
 state = '空房';
-detail = '可住 ' + room.cap + ' 人 · ' + fmt(room.price) + '／晚';
+detail = '可住 ' + room.cap + ' 人 · 淡季 ' + fmt(room.price) + '／旺季 ' + fmt(room.pricePeak) + ' 每晚';
 action = '<button class="adm-btn small" type="button" data-book-room="' + room.id + '">用這間訂房</button>';
 }
 var housekeeping = d === todayIso() ? ' · 目前狀態：' + ADM_STATUS[room.status] : '';
@@ -2038,18 +2360,30 @@ return '<div class="adm-list-row"><div class="grow"><b>' + esc(room.code) + ' ·
 bindBookingButtons(admEl('adm-day-list'));
 }
 
+function filteredBookings(){
+var from = admEl('adm-export-from').value;
+var to = admEl('adm-export-to').value;
+var src = admEl('adm-export-source').value;
+return admBookings.filter(function(b){
+if (from && b.checkin < from) return false;
+if (to && b.checkin > to) return false;
+if (src && b.source !== src) return false;
+return true;
+}).sort(function(a, b){ return a.checkin < b.checkin ? -1 : a.checkin > b.checkin ? 1 : 0; });
+}
 function renderOrders(){
-var list = admBookings.slice().sort(function(a, b){ return a.checkin < b.checkin ? -1 : a.checkin > b.checkin ? 1 : 0; });
+var list = filteredBookings();
+admEl('adm-export-count').textContent = '目前條件共 ' + list.length + ' 筆訂單，按上方大按鈕下載。';
 admEl('adm-order-list').innerHTML = list.length ? list.map(function(b){
 var room = roomById(b.roomId);
 var t = bookingTotal(b);
 var total = t.roomFee + t.itin;
-return '<div class="adm-list-row"><div class="grow"><b>' + esc(b.name) + ' · ' + esc(room ? room.name : '') + '</b>' +
+return '<div class="adm-list-row"><div class="grow"><b>' + esc(b.name) + ' · ' + esc(room ? room.code + ' ' + room.name : '') + '</b>' +
 '<span>' + dateLabel(b.checkin) + ' → ' + dateLabel(b.checkout) + '（' + t.nights + ' 晚）· ' + b.guests + ' 人 · ' + esc(b.source) + ' · 總額 ' + fmt(total) + '</span></div>' +
 '<span class="adm-pay pay-' + b.payStatus + '">' + ADM_PAY[b.payStatus] + '</span>' +
 '<button class="adm-btn ghost small" type="button" data-edit-booking="' + b.id + '">編輯</button>' +
 '<button class="adm-btn ghost small" type="button" data-print-booking="' + b.id + '">確認單</button></div>';
-}).join('') : '<p style="color:var(--a-muted);margin:0">尚無訂單，用右側表單新增第一筆。</p>';
+}).join('') : '<p style="color:var(--a-muted);margin:0">這個條件下沒有訂單，換個日期範圍，或到「新增訂房」建一筆。</p>';
 bindBookingButtons(admEl('adm-order-list'));
 }
 
@@ -2057,7 +2391,7 @@ function bindBookingButtons(scope){
 scope.querySelectorAll('[data-edit-booking]').forEach(function(btn){
 btn.addEventListener('click', function(){
 var b = admBookings.filter(function(x){ return x.id === btn.getAttribute('data-edit-booking'); })[0];
-if (b){ loadBooking(b); admEl('adm-form-card').scrollIntoView({behavior:'smooth', block:'start'}); }
+if (b){ loadBooking(b); showAdmView('booking'); }
 });
 });
 scope.querySelectorAll('[data-print-booking]').forEach(function(btn){
@@ -2074,7 +2408,7 @@ syncRateFromRoom();
 admEl('adm-b-checkin').value = admQueryDate;
 admEl('adm-b-checkout').value = addDays(admQueryDate, 1);
 updateCalc();
-admEl('adm-form-card').scrollIntoView({behavior:'smooth', block:'start'});
+showAdmView('booking');
 admEl('adm-b-name').focus();
 });
 });
@@ -2084,28 +2418,192 @@ function renderRoomSelect(){
 var sel = admEl('adm-b-room');
 var keep = sel.value;
 sel.innerHTML = admRooms.map(function(r){
-return '<option value="' + r.id + '">' + esc(r.code) + ' · ' + esc(r.name) + '（' + r.cap + ' 人 · ' + fmt(r.price) + '／晚）</option>';
+return '<option value="' + r.id + '">' + esc(r.code) + ' · ' + esc(r.name) + '（' + r.cap + ' 人 · 淡季 ' + fmt(r.price) + '／旺季 ' + fmt(r.pricePeak) + '）</option>';
 }).join('');
 if (keep && roomById(keep)) sel.value = keep;
 }
-function renderAll(){ renderKpis(); renderRooms(); renderTimeline(); renderDay(); renderOrders(); }
+function renderAll(){ renderKpis(); renderRooms(); renderTimeline(); renderDay(); renderOrders(); renderActivities(); renderActivityPresets(); }
+
+
+/* ---------- 活動資料管理：增刪改查 ---------- */
+function activityById(id){ return admActivities.filter(function(a){ return a.id === id; })[0]; }
+function setActMsg(text, isErr){
+var m = admEl('adm-act-msg');
+m.textContent = text || '';
+m.className = 'adm-msg' + (isErr ? ' err' : '');
+}
+function setActListMsg(text){
+admEl('adm-act-list-msg').textContent = text || '';
+}
+function renderActivityPresets(){
+var box = admEl('adm-itin-presets');
+if (!box) return;
+var season = admEl('adm-b-season').value;
+var list = admActivities.filter(function(a){ return a.enabled; });
+box.innerHTML = list.length ? list.map(function(a){
+var price = season === 'peak' ? a.pricePeak : a.priceOff;
+var priceText = price > 0 ? fmt(price) + '／' + a.unit + (season === 'peak' ? '（旺季）' : '（淡季）') : '價格未設定，加入後填單價';
+return '<button class="adm-btn ghost small" type="button" data-act-preset="' + a.id + '">＋ ' + esc(a.name) + '<small>' + esc(priceText) + '</small></button>';
+}).join('') : '<span style="color:var(--a-muted);font-size:1.02rem">尚無啟用中的活動，請先到「活動資料管理」新增或啟用。</span>';
+box.querySelectorAll('[data-act-preset]').forEach(function(btn){
+btn.addEventListener('click', function(){
+var a = activityById(btn.getAttribute('data-act-preset'));
+if (!a) return;
+var price = admEl('adm-b-season').value === 'peak' ? a.pricePeak : a.priceOff;
+var qty = a.unit === '人' ? (Number(admEl('adm-b-guests').value) || 1) : 1;
+var row = addItinRow({name:a.name, price:price, people:qty, unit:a.unit, activityId:a.id});
+updateCalc();
+if (!(price > 0)){
+setFormMsg('「' + a.name + '」尚未設定價格，請直接填單價，或到「活動資料管理」補上淡季／旺季價。');
+row.querySelector('.itin-price').focus();
+} else {
+setFormMsg('已加入「' + a.name + '」' + fmt(price) + '／' + a.unit + ' × ' + qty + '，金額已自動計算。');
+}
+});
+});
+}
+function renderActivities(){
+var q = admEl('adm-act-search').value.trim().toLowerCase();
+var cat = admEl('adm-act-filter-cat').value;
+var status = admEl('adm-act-filter-status').value;
+var onCount = admActivities.filter(function(a){ return a.enabled; }).length;
+var list = admActivities.filter(function(a){
+if (cat && a.category !== cat) return false;
+if (status === 'on' && !a.enabled) return false;
+if (status === 'off' && a.enabled) return false;
+if (q && (a.name + ' ' + a.category + ' ' + a.duration + ' ' + a.note).toLowerCase().indexOf(q) < 0) return false;
+return true;
+});
+admEl('adm-act-count').textContent = '共 ' + admActivities.length + ' 個活動（啟用 ' + onCount + ' · 停用 ' + (admActivities.length - onCount) + '）' +
+(list.length !== admActivities.length ? '，目前查詢顯示 ' + list.length + ' 個' : '');
+if (!list.length){
+admEl('adm-act-list').innerHTML = '<div class="act-empty"><p>' +
+(admActivities.length ? '查無符合條件的活動，換個關鍵字或清除篩選。' : '尚無活動資料，按上方「＋ 新增活動」建立第一筆。') +
+'</p>' + (admActivities.length ? '<button class="adm-btn ghost" type="button" data-act-clear-filter>清除查詢條件</button>' : '') + '</div>';
+var clearBtn = admEl('adm-act-list').querySelector('[data-act-clear-filter]');
+if (clearBtn) clearBtn.addEventListener('click', function(){
+admEl('adm-act-search').value = '';
+admEl('adm-act-filter-cat').value = '';
+admEl('adm-act-filter-status').value = '';
+renderActivities();
+});
+return;
+}
+admEl('adm-act-list').innerHTML = list.map(function(a){
+var priceHtml = function(label, val){
+return '<div class="act-price"><span>' + label + '／' + esc(a.unit) + '</span>' +
+(val > 0 ? '<b>' + fmt(val) + '</b>' : '<b class="unset">未設定</b>') + '</div>';
+};
+var desc = '';
+if (a.duration) desc += '<p class="act-desc"><b>時間：</b>' + esc(a.duration) + '</p>';
+if (a.note) desc += '<p class="act-desc">' + esc(a.note) + '</p>';
+if (!desc) desc = '<p class="act-desc">尚未填寫時間與說明，可按「編輯」補上。</p>';
+var confirm = admActPendingDelete === a.id ?
+'<div class="act-confirm"><p>確定刪除「' + esc(a.name) + '」？刪除後訂房頁不再顯示，已建立的訂單不受影響。</p>' +
+'<div class="row"><button class="adm-btn" type="button" data-act-delete-confirm="' + a.id + '">確認刪除</button>' +
+'<button class="adm-btn ghost" type="button" data-act-delete-cancel>先不要</button></div></div>' : '';
+return '<article class="act-card' + (a.enabled ? '' : ' off') + '">' +
+'<h3>' + esc(a.name) + '</h3>' +
+'<div class="act-meta"><span class="act-pill ' + (a.enabled ? 'on' : 'off') + '">' + (a.enabled ? '啟用中' : '已停用') + '</span>' +
+'<span class="act-pill">' + esc(a.category) + '</span><span class="act-pill">計價：每' + esc(a.unit) + '</span></div>' +
+'<div class="act-prices">' + priceHtml('淡季價', a.priceOff) + priceHtml('旺季價', a.pricePeak) + '</div>' +
+desc +
+'<div class="act-card-actions">' +
+'<button class="adm-btn small" type="button" data-act-edit="' + a.id + '">編輯</button>' +
+'<button class="adm-btn ghost small" type="button" data-act-toggle="' + a.id + '">' + (a.enabled ? '停用' : '啟用') + '</button>' +
+'<button class="adm-btn danger small" type="button" data-act-delete="' + a.id + '">刪除</button>' +
+confirm +
+'</div></article>';
+}).join('');
+admEl('adm-act-list').querySelectorAll('[data-act-edit]').forEach(function(btn){
+btn.addEventListener('click', function(){
+var a = activityById(btn.getAttribute('data-act-edit'));
+if (a) loadActivity(a);
+});
+});
+admEl('adm-act-list').querySelectorAll('[data-act-toggle]').forEach(function(btn){
+btn.addEventListener('click', function(){
+var a = activityById(btn.getAttribute('data-act-toggle'));
+if (!a) return;
+a.enabled = !a.enabled;
+admActPendingDelete = '';
+renderActivities();
+renderActivityPresets();
+setActListMsg(a.enabled ? '「' + a.name + '」已啟用，訂房頁可以選了。' : '「' + a.name + '」已停用，訂房頁不再顯示。');
+});
+});
+admEl('adm-act-list').querySelectorAll('[data-act-delete]').forEach(function(btn){
+btn.addEventListener('click', function(){
+admActPendingDelete = btn.getAttribute('data-act-delete');
+renderActivities();
+var c = admEl('adm-act-list').querySelector('[data-act-delete-confirm]');
+if (c) c.focus();
+});
+});
+var cancelBtn = admEl('adm-act-list').querySelector('[data-act-delete-cancel]');
+if (cancelBtn) cancelBtn.addEventListener('click', function(){ admActPendingDelete = ''; renderActivities(); });
+var confirmBtn = admEl('adm-act-list').querySelector('[data-act-delete-confirm]');
+if (confirmBtn) confirmBtn.addEventListener('click', function(){
+var a = activityById(confirmBtn.getAttribute('data-act-delete-confirm'));
+admActivities = admActivities.filter(function(x){ return x.id !== confirmBtn.getAttribute('data-act-delete-confirm'); });
+if (a && admEl('adm-act-id').value === a.id) resetActivityForm();
+admActPendingDelete = '';
+renderActivities();
+renderActivityPresets();
+setActListMsg(a ? '「' + a.name + '」已刪除。' : '活動已刪除。');
+});
+}
+function loadActivity(a){
+admEl('adm-act-id').value = a.id;
+admEl('adm-act-name').value = a.name;
+admEl('adm-act-category').value = a.category;
+admEl('adm-act-unit').value = a.unit;
+admEl('adm-act-price-off').value = a.priceOff;
+admEl('adm-act-price-peak').value = a.pricePeak;
+admEl('adm-act-duration').value = a.duration || '';
+admEl('adm-act-status').value = a.enabled ? 'on' : 'off';
+admEl('adm-act-note').value = a.note || '';
+admEl('adm-act-form-h').textContent = '編輯活動：' + a.name;
+admEl('adm-act-form-hint').textContent = '改好按「儲存修改」，新訂房會帶入新價格；已建立的訂單金額不變。';
+admEl('adm-act-save').textContent = '儲存修改';
+admEl('adm-act-cancel').hidden = false;
+setActMsg('');
+admEl('adm-act-form').scrollIntoView({behavior:'smooth', block:'start'});
+admEl('adm-act-name').focus();
+}
+function resetActivityForm(){
+admEl('adm-act-form').reset();
+admEl('adm-act-id').value = '';
+admEl('adm-act-price-off').value = 0;
+admEl('adm-act-price-peak').value = 0;
+admEl('adm-act-form-h').textContent = '新增活動';
+admEl('adm-act-form-hint').textContent = '填好按「儲存活動」，列表馬上出現；價格先留 0 也可以，之後再按編輯補上。';
+admEl('adm-act-save').textContent = '儲存活動';
+admEl('adm-act-cancel').hidden = true;
+setActMsg('');
+}
 
 /* 訂房表單 */
 function syncRateFromRoom(){
 var room = roomById(admEl('adm-b-room').value);
 if (!room) return;
-admEl('adm-b-rate').value = room.price;
+var season = admEl('adm-b-season').value;
+if (season === 'peak') admEl('adm-b-rate').value = room.pricePeak;
+else if (season === 'off') admEl('adm-b-rate').value = room.price;
+/* custom：保留手動輸入的金額 */
 var guests = admEl('adm-b-guests');
 if (Number(guests.value) > room.cap) guests.value = room.cap;
 }
 function addItinRow(item){
-item = item || {name:'', price:0, people:Number(admEl('adm-b-guests').value) || 1};
+item = item || {name:'', price:0, people:Number(admEl('adm-b-guests').value) || 1, unit:'人'};
 var row = document.createElement('div');
 row.className = 'adm-itin-row';
+row.dataset.unit = item.unit || '人';
+row.dataset.activityId = item.activityId || '';
 row.innerHTML =
-'<div class="adm-field"><label>行程名稱</label><input type="text" class="itin-name" aria-label="行程名稱" placeholder="例如：跳島行程" /></div>' +
-'<div class="adm-field"><label>單價／人</label><input type="number" class="itin-price" aria-label="行程單價每人" min="0" step="10" /></div>' +
-'<div class="adm-field"><label>人數</label><input type="number" class="itin-people" aria-label="行程人數" min="0" max="200" /></div>' +
+'<div class="adm-field"><label>活動名稱</label><input type="text" class="itin-name" aria-label="活動名稱" placeholder="例如：跳島行程" /></div>' +
+'<div class="adm-field"><label>單價（NT$／' + esc(item.unit || '人') + '）</label><input type="number" class="itin-price" aria-label="活動單價" min="0" step="10" /></div>' +
+'<div class="adm-field"><label>數量（' + esc(item.unit || '人') + '）</label><input type="number" class="itin-people" aria-label="活動數量" min="0" max="200" /></div>' +
 '<div><div class="subtotal itin-subtotal">NT$0</div><button class="adm-btn danger small" type="button">移除</button></div>';
 row.querySelector('.itin-name').value = item.name || '';
 row.querySelector('.itin-price').value = item.price || 0;
@@ -2121,7 +2619,7 @@ admEl('adm-itin-rows').querySelectorAll('.adm-itin-row').forEach(function(row){
 var name = row.querySelector('.itin-name').value.trim();
 var price = Number(row.querySelector('.itin-price').value) || 0;
 var people = Number(row.querySelector('.itin-people').value) || 0;
-if (name || price > 0) itin.push({name:name || '行程項目', price:price, people:people});
+if (name || price > 0) itin.push({name:name || '行程項目', price:price, people:people, unit:row.dataset.unit || '人', activityId:row.dataset.activityId || ''});
 });
 return {
 id:admEl('adm-b-id').value || '',
@@ -2184,6 +2682,7 @@ admEl('adm-b-phone').value = b.phone;
 admEl('adm-b-address').value = b.address || '';
 admEl('adm-b-guests').value = b.guests;
 admEl('adm-b-source').value = b.source;
+admEl('adm-b-season').value = 'custom';
 admEl('adm-b-rate').value = b.rate;
 admEl('adm-b-pay-status').value = b.payStatus;
 admEl('adm-b-paid').value = b.paid;
@@ -2218,7 +2717,7 @@ var room = roomById(b.roomId);
 var t = bookingTotal(b);
 var total = t.roomFee + t.itin;
 var itinRows = b.itin.length ? b.itin.map(function(i){
-return '<tr><td>' + esc(i.name) + '</td><td class="num">' + fmt(i.price) + '</td><td class="num">' + i.people + ' 人</td><td class="num">' + fmt(i.price * i.people) + '</td></tr>';
+return '<tr><td>' + esc(i.name) + '</td><td class="num">' + fmt(i.price) + '／' + esc(i.unit || '人') + '</td><td class="num">' + i.people + ' ' + esc(i.unit || '人') + '</td><td class="num">' + fmt(i.price * i.people) + '</td></tr>';
 }).join('') : '<tr><td colspan="4" style="color:#55707c">無行程項目</td></tr>';
 return '<div class="ps-head"><div><div class="ps-brand">O<sup>2</sup> 精品會館</div>' +
 '<p>澎湖縣馬公市東衛里 6-10 號 · 澎湖縣民宿 0821 號</p><p>電話 06-9211778 · 0934-080856 · 0975-870128</p></div>' +
@@ -2234,7 +2733,7 @@ return '<div class="ps-head"><div><div class="ps-brand">O<sup>2</sup> 精品會�
 '<div><span>入住日期</span><b>' + fullDateLabel(b.checkin) + '</b></div>' +
 '<div><span>退房日期</span><b>' + fullDateLabel(b.checkout) + '（共 ' + t.nights + ' 晚）</b></div>' +
 (b.note ? '<div><span>備註</span><b>' + esc(b.note) + '</b></div>' : '') + '</div>' +
-'<h3>行程項目</h3><table class="ps-table"><thead><tr><th>項目</th><th class="num">單價／人</th><th class="num">人數</th><th class="num">小計</th></tr></thead><tbody>' + itinRows + '</tbody></table>' +
+'<h3>活動行程項目</h3><table class="ps-table"><thead><tr><th>項目</th><th class="num">單價</th><th class="num">數量</th><th class="num">小計</th></tr></thead><tbody>' + itinRows + '</tbody></table>' +
 '<div class="ps-totals">' +
 '<div class="row"><span>房費 ' + fmt(b.rate) + ' × ' + t.nights + ' 晚</span><b>' + fmt(t.roomFee) + '</b></div>' +
 '<div class="row"><span>行程小計</span><b>' + fmt(t.itin) + '</b></div>' +
@@ -2248,7 +2747,7 @@ return '<div class="ps-head"><div><div class="ps-brand">O<sup>2</sup> 精品會�
 function openPrintPreview(){
 var b = collectForm();
 var err = validateBooking(b);
-if (err){ setFormMsg(err, true); admEl('adm-form-card').scrollIntoView({behavior:'smooth', block:'start'}); return; }
+if (err){ setFormMsg(err, true); showAdmView('booking'); return; }
 admEl('print-sheet').innerHTML = buildSheetHtml(b);
 admEl('print-overlay').hidden = false;
 document.body.classList.add('printing-preview');
@@ -2267,6 +2766,20 @@ renderTimeline();
 renderDay();
 }
 
+/* 五個功能切換：房況總覽／訂房時程表／新增訂房／活動資料管理／顧客訂單匯出 */
+function showAdmView(name){
+document.querySelectorAll('[data-adm-view]').forEach(function(tab){
+tab.setAttribute('aria-selected', tab.getAttribute('data-adm-view') === name ? 'true' : 'false');
+});
+document.querySelectorAll('[data-adm-panel]').forEach(function(panel){
+panel.hidden = panel.getAttribute('data-adm-panel') !== name;
+});
+admEl('admin-page').scrollIntoView({behavior:'smooth', block:'start'});
+}
+document.querySelectorAll('[data-adm-view]').forEach(function(tab){
+tab.addEventListener('click', function(){ showAdmView(tab.getAttribute('data-adm-view')); });
+});
+
 /* 初始化與事件 */
 renderRoomSelect();
 admEl('adm-query-date').value = admQueryDate;
@@ -2281,9 +2794,11 @@ admEl('adm-next-day').addEventListener('click', function(){ setQueryDate(addDays
 admEl('adm-today').addEventListener('click', function(){ setQueryDate(todayIso()); });
 
 admEl('adm-b-room').addEventListener('change', function(){ syncRateFromRoom(); updateCalc(); });
+admEl('adm-b-season').addEventListener('change', function(){ syncRateFromRoom(); renderActivityPresets(); updateCalc(); });
+admEl('adm-b-rate').addEventListener('input', function(){ admEl('adm-b-season').value = 'custom'; });
 admEl('adm-b-guests').addEventListener('input', function(){
 var n = Number(this.value) || 1;
-admEl('adm-itin-rows').querySelectorAll('.itin-people').forEach(function(inp){ inp.value = n; });
+admEl('adm-itin-rows').querySelectorAll('.adm-itin-row').forEach(function(row){ if ((row.dataset.unit || '人') === '人') row.querySelector('.itin-people').value = n; });
 updateCalc();
 });
 admEl('adm-b-pay-status').addEventListener('change', function(){
@@ -2296,12 +2811,61 @@ updateCalc();
 admEl(id).addEventListener('input', updateCalc);
 admEl(id).addEventListener('change', updateCalc);
 });
-document.querySelectorAll('[data-itin-preset]').forEach(function(btn){
-btn.addEventListener('click', function(){
-var row = addItinRow({name:btn.getAttribute('data-itin-preset'), price:0, people:Number(admEl('adm-b-guests').value) || 1});
-updateCalc();
-row.querySelector('.itin-price').focus();
+admEl('adm-go-activities').addEventListener('click', function(){ showAdmView('activities'); });
+
+/* 活動資料管理事件：查詢／新增／修改／刪除 */
+admEl('adm-act-search').addEventListener('input', renderActivities);
+['adm-act-filter-cat','adm-act-filter-status'].forEach(function(id){
+admEl(id).addEventListener('change', renderActivities);
 });
+admEl('adm-act-new').addEventListener('click', function(){
+resetActivityForm();
+setActListMsg('');
+admEl('adm-act-form').scrollIntoView({behavior:'smooth', block:'start'});
+admEl('adm-act-name').focus();
+});
+admEl('adm-act-clear').addEventListener('click', resetActivityForm);
+admEl('adm-act-cancel').addEventListener('click', function(){
+resetActivityForm();
+setActListMsg('已取消編輯，活動資料沒有變更。');
+});
+admEl('adm-act-form').addEventListener('submit', function(e){
+e.preventDefault();
+var id = admEl('adm-act-id').value;
+var name = admEl('adm-act-name').value.trim();
+var priceOff = Number(admEl('adm-act-price-off').value);
+var pricePeak = Number(admEl('adm-act-price-peak').value);
+if (!name){ setActMsg('請填活動名稱。', true); admEl('adm-act-name').focus(); return; }
+if (isNaN(priceOff) || priceOff < 0 || isNaN(pricePeak) || pricePeak < 0){
+setActMsg('淡季／旺季價格請填 0 或正數。', true); return;
+}
+var dup = admActivities.some(function(a){ return a.id !== id && a.name === name; });
+if (dup){ setActMsg('已有同名活動「' + name + '」，請改名稱，或在列表按該活動的「編輯」。', true); return; }
+var data = {
+name:name,
+category:admEl('adm-act-category').value,
+unit:admEl('adm-act-unit').value,
+priceOff:priceOff || 0,
+pricePeak:pricePeak || 0,
+duration:admEl('adm-act-duration').value.trim(),
+note:admEl('adm-act-note').value.trim(),
+enabled:admEl('adm-act-status').value === 'on'
+};
+var isNew = !id;
+if (id){
+var a = activityById(id);
+if (a) Object.assign(a, data);
+} else {
+data.id = 'act' + (++admSeq);
+admActivities.push(data);
+}
+admActPendingDelete = '';
+resetActivityForm();
+renderActivities();
+renderActivityPresets();
+setActMsg(isNew ? '已新增活動：「' + name + '」。啟用中的活動到「新增訂房」就能選用。'
+: '已儲存修改：「' + name + '」，新訂房將帶入新價格。');
+setActListMsg('');
 });
 admEl('adm-itin-add').addEventListener('click', function(){
 var row = addItinRow();
@@ -2381,47 +2945,47 @@ admEl('adm-add-room-btn').addEventListener('click', function(){
 var name = admEl('adm-new-room-name').value.trim();
 var cap = Number(admEl('adm-new-room-cap').value) || 0;
 var price = Number(admEl('adm-new-room-price').value) || 0;
+var pricePeak = Number(admEl('adm-new-room-price-peak').value) || price;
 if (!name || cap < 1){ setFormMsg('新增房間請填名稱與可住人數。', true); return; }
 var n = admRooms.length + 1;
-admRooms.push({id:'r' + (++admSeq), code:'ROOM ' + n, name:name, cap:cap, price:price, status:'available'});
+admRooms.push({id:'r' + (++admSeq), code:'ROOM ' + n, name:name, cap:cap, price:price, pricePeak:pricePeak, status:'available'});
 admEl('adm-new-room-name').value = '';
 renderRoomSelect();
 renderAll();
 setFormMsg('已新增房間：' + name + '，目前共 ' + admRooms.length + ' 間。');
 });
 
-/* CSV 匯入（Agoda 等平台過渡作法） */
-admEl('adm-csv-file').addEventListener('change', function(){
-var file = this.files && this.files[0];
-if (!file) return;
-var reader = new FileReader();
-reader.onload = function(){ admEl('adm-csv').value = String(reader.result || ''); };
-reader.readAsText(file);
+/* 顧客訂單匯出 CSV（Excel 可直接開啟） */
+['adm-export-from','adm-export-to','adm-export-source'].forEach(function(id){
+admEl(id).addEventListener('change', renderOrders);
 });
-admEl('adm-csv-import').addEventListener('click', function(){
-var lines = admEl('adm-csv').value.split(/\r?\n/).map(function(s){ return s.trim(); }).filter(Boolean);
-var ok = 0, skipped = [];
-lines.forEach(function(line, idx){
-var cols = line.split(',').map(function(s){ return s.trim(); });
-if (idx === 0 && /入住|checkin/i.test(cols[0])) return;
-if (cols.length < 6){ skipped.push('第 ' + (idx + 1) + ' 列欄位不足'); return; }
-var code = cols[2].replace(/^ROOM\s*/i, '').toUpperCase();
-var room = admRooms.filter(function(r){ return r.code.replace(/^ROOM\s*/i, '').toUpperCase() === code || r.name === cols[2]; })[0];
-if (!room){ skipped.push('第 ' + (idx + 1) + ' 列找不到房間「' + cols[2] + '」'); return; }
-var payMap = {'尚未匯款':'none','未匯款':'none','已匯訂金':'part','已付訂金':'part','已全額匯款':'full','已全額':'full'};
-var b = {id:'b' + (++admSeq), roomId:room.id, checkin:cols[0], checkout:cols[1], name:cols[3], phone:cols[4],
-address:'', guests:Number(cols[5]) || 1, source:cols[6] || '其他平台', rate:room.price,
-payStatus:payMap[cols[7]] || 'none', paid:0, note:'CSV 匯入', itin:[]};
-var err = validateBooking(b);
-if (err){ skipped.push('第 ' + (idx + 1) + ' 列：' + err); return; }
-if (b.payStatus === 'full') b.paid = bookingTotal(b).roomFee;
-admBookings.push(b);
-ok++;
+admEl('adm-export-btn').addEventListener('click', function(){
+var list = filteredBookings();
+var msg = admEl('adm-export-msg');
+if (!list.length){ msg.textContent = '這個條件下沒有訂單可匯出，請換日期範圍。'; msg.className = 'adm-msg err'; return; }
+var cell = function(v){ return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
+var rows = [['訂單編號','客人姓名','電話','地址','房間','入住日期','退房日期','晚數','入住人數','訂房來源','房費／晚','行程明細','行程小計','總金額','匯款狀態','已收金額','待收尾款','備註']];
+list.forEach(function(b){
+var room = roomById(b.roomId);
+var t = bookingTotal(b);
+var total = t.roomFee + t.itin;
+var itinText = (b.itin || []).map(function(i){ return i.name + ' ' + i.price + '×' + i.people + (i.unit || '人'); }).join('；');
+rows.push([b.id.toUpperCase(), b.name, b.phone, b.address || '', room ? room.code + ' ' + room.name : '',
+b.checkin, b.checkout, t.nights, b.guests, b.source, b.rate, itinText, t.itin, total,
+ADM_PAY[b.payStatus], b.paid, Math.max(0, total - b.paid), b.note || '']);
 });
-renderAll();
-var msg = admEl('adm-csv-msg');
-msg.textContent = '匯入成功 ' + ok + ' 筆' + (skipped.length ? '；跳過 ' + skipped.length + ' 列（' + skipped.join('；') + '）' : '。');
-msg.className = 'adm-msg' + (skipped.length && !ok ? ' err' : '');
+var csv = '﻿' + rows.map(function(r){ return r.map(cell).join(','); }).join('\r\n');
+var blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
+var url = URL.createObjectURL(blob);
+var a = document.createElement('a');
+a.href = url;
+a.download = 'O2顧客訂房資料-' + todayIso() + '.csv';
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+msg.textContent = '已下載 ' + list.length + ' 筆訂房資料，用 Excel 開啟即可。';
+msg.className = 'adm-msg';
 });
 
 /* O2 room filter */
